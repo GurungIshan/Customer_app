@@ -4,7 +4,6 @@ import 'package:mero_din_app/features/auth/domain/models/reset_payload.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/auth_state.dart';
-import 'package:mero_din_app/features/dashboards/pages/dashboard_screen.dart';
 
 class NewPasswordPage extends StatefulWidget {
   final String email;
@@ -42,10 +41,10 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text("Password updated successfully")),
             );
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (_) => DashboardPage()),
-            );
+            // Navigator.pushReplacement(
+            //   context,
+            //   MaterialPageRoute(builder: (_) => DashboardPage()),
+            // );
           }
           if (state is ResetPasswordFailure) {
             ScaffoldMessenger.of(

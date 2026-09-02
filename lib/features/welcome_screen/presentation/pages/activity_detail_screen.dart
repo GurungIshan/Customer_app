@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:mero_din_app/features/welcome_screen/data/models/activity_model.dart';
 
-
 class ActivityDetailScreen extends StatelessWidget {
   final ActivityModel activity;
 

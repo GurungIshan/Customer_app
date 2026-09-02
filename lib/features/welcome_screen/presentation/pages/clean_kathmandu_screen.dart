@@ -1,9 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:mero_din_app/features/welcome_screen/data/models/slider_model.dart';
 import 'package:mero_din_app/features/welcome_screen/data/repositories/slider_repo.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/widgets/kmc_notice_section.dart';
-import 'package:mero_din_app/features/welcome_screen/presentation/widgets/slider_widget.dart';
 
+@RoutePage()
 class CleanKathmanduScreen extends StatefulWidget {
   const CleanKathmanduScreen({super.key});
 

@@ -14,7 +14,6 @@ import 'package:mero_din_app/features/teamInfo/domain/entities/team_info_entitie
 import 'package:mero_din_app/features/teamInfo/presentation/bloc/team_info_bloc.dart';
 import 'package:mero_din_app/features/teamInfo/presentation/bloc/team_info_event.dart';
 import 'package:mero_din_app/features/teamInfo/presentation/widgets/add_team.dart';
-import 'package:mero_din_app/features/teamMembers/presentation/pages/member_info_page.dart';
 
 @RoutePage()
 class TeamMemberDetailPage extends StatefulWidget {
@@ -82,22 +81,7 @@ class _TeamMemberDetailPageState extends State<TeamMemberDetailPage> {
           ),
         ),
         elevation: 0,
-        actions: [
-          _currentStatus.toLowerCase() == 'active'
-              ? IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            MembersInfoPage(teamMember: widget.teamMember),
-                      ),
-                    );
-                  },
-                  icon: Icon(Icons.group),
-                )
-              : Container(),
-        ],
+        
       ),
       body: SingleChildScrollView(
         child: Padding(

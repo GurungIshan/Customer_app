@@ -40,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
           );
 
-          context.router.replace(DashboardRoute());
+          // context.router.replace(DashboardRoute());
         }
       },
       builder: (context, state) {

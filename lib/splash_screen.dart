@@ -3,9 +3,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mero_din_app/core/router/app_router.dart';
-import 'package:mero_din_app/features/holidays/presentation/bloc/standard_date_bloc.dart';
-import 'package:mero_din_app/features/holidays/presentation/bloc/standard_date_event.dart';
-import 'package:mero_din_app/features/taskmanager/presentation/pages/taskmanager_page.dart';
+import 'package:mero_din_app/features/welcome_screen/presentation/pages/clean_kathmandu_screen.dart';
+// import 'package:mero_din_app/features/taskmanager/presentation/pages/taskmanager_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 @RoutePage()
@@ -25,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     _setupAnimation();
-    context.read<StandardDateBloc>().add(LoadLocalStandardDatesEvent());
+    // context.read<StandardDateBloc>().add(LoadLocalStandardDatesEvent());
     _navigateToNextScreen();
   }
 
@@ -57,17 +56,19 @@ class _SplashScreenState extends State<SplashScreen>
   //   }
   // }
 
- Future<void> _navigateToNextScreen() async {
-  await Future.delayed(const Duration(seconds: 3));
+  Future<void> _navigateToNextScreen() async {
+    await Future.delayed(const Duration(seconds: 3));
 
-  if (!mounted) return;
+    if (!mounted) return;
 
-  context.router.replace(
-    TaskmanagerRoute(
-      currentTeamInfo: null,
-    ),
-  );
-}
+    // context.router.replace(
+    //   TaskmanagerRoute(
+    //     currentTeamInfo: null,
+    //   ),
+    // );
+
+    context.router.replace(const CleanKathmanduRoute());
+  }
 
   Future<bool> _hasToken() async {
     final prefs = await SharedPreferences.getInstance();
@@ -178,10 +179,10 @@ class _SplashScreenState extends State<SplashScreen>
                   Text(
                     "Your day, your way 🌞",
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.white70,
-                          fontStyle: FontStyle.italic,
-                          fontSize: 16,
-                        ),
+                      color: Colors.white70,
+                      fontStyle: FontStyle.italic,
+                      fontSize: 16,
+                    ),
                   ),
                   const SizedBox(height: 40),
 

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mero_din_app/features/upload/presentation/bloc/upload_image_bloc.dart';
-import 'package:mero_din_app/features/upload/presentation/bloc/upload_image_event.dart';
 import 'package:record/record.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -164,9 +162,9 @@ void showAudioRecorderPopup(BuildContext context) {
                     Navigator.pop(context);
                     Navigator.pop(context);
 
-                    context.read<UploadBloc>().add(
-                      UploadAudioEvent(recordedFilePath!),
-                    );
+                    // context.read<UploadBloc>().add(
+                    //   UploadAudioEvent(recordedFilePath!),
+                    // );
                   },
                   child: const Text("Save"),
                 ),
