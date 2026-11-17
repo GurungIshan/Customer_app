@@ -6,28 +6,13 @@ import 'package:mero_din_app/core/services/signalr_service.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/forget_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/data/datasources/task_local_datasource.dart';
-import 'package:mero_din_app/features/taskmanager/data/repositories/task_repository_impl.dart';
-import 'package:mero_din_app/features/taskmanager/domain/repositories/employee_repository.dart';
-import 'package:mero_din_app/features/taskmanager/domain/repositories/task_repository.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/add_task_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/add_taskinfo_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/create_subtask_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/delete_subtask.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/delete_subtask_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/delete_task_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/employee_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_kanban_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_priorities_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_projects_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_task_info_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_tasks_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/get_timeline_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/subtask_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/update_subtask_usecase(2).dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/update_subtask_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/domain/usecases/upload_file_usecase.dart';
-import 'package:mero_din_app/features/taskmanager/presentation/bloc/taskmanager_bloc.dart';
+import 'package:mero_din_app/features/welcome_screen/data/datasources/clean_kathmandu_remote_datasource.dart';
+import 'package:mero_din_app/features/welcome_screen/data/repositories/clean_kathmandu_repository_impl.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/repositories/clean_kathmandu_repository.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_notices_usecase.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_running_notice_usecase.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_sliders_usecase.dart';
+import 'package:mero_din_app/features/welcome_screen/presentation/bloc/clean_kathmandu_bloc.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -82,69 +67,28 @@ Future<void> init() async {
 
   sl.registerFactory(() => AuthBloc(sl(), sl(), sl(), sl(), sl()));
 
-  
-
-  
-  // Remote Data Source
-  sl.registerLazySingleton<TaskRemoteDataSource>(
-    () => TaskRemoteDataSource(sl(), sl()), // pass dio, etc
+  // Data Source
+  sl.registerLazySingleton<CleanKathmanduRemoteDataSource>(
+    () => CleanKathmanduRemoteDataSourceImpl(
+      client: sl(),
+    ),
   );
-
   // Repository
-  sl.registerLazySingleton<TaskRepository>(
-    () => TaskRepositoryImpl(
-      sl(),
-    ), // TaskRepositoryImpl implements TaskRepository
+  sl.registerLazySingleton<CleanKathmanduRepository>(
+    () => CleanKathmanduRepositoryImpl(
+      remoteDataSource: sl(),
+    ),
   );
+  sl.registerLazySingleton(() => GetRunningNoticeUseCase(sl()));
+  sl.registerLazySingleton(() => GetSlidersUseCase(sl()));
+  sl.registerLazySingleton(() => GetNoticesUseCase(sl()));
 
-  // Register EmployeeRepository pointing to the same TaskRepositoryImpl
-  sl.registerLazySingleton<EmployeeRepository>(
-    () => sl<TaskRepository>() as EmployeeRepository,
-  );
-
-  // UseCases
-  sl.registerLazySingleton(() => AddTaskUseCase(sl()));
-  sl.registerLazySingleton(() => GetTasksUseCase(sl()));
-  sl.registerLazySingleton(
-    () => GetEmployeesUseCase(sl()),
-  ); // now EmployeeRepository is registered
-  sl.registerFactory(() => GetPrioritiesUseCase(sl()));
-  sl.registerFactory(() => GetProjectsUseCase(sl()));
-  sl.registerFactory(() => DeleteTaskUseCase(sl()));
-  sl.registerFactory(() => GetTimelineUseCase(sl()));
-  // sl.registerFactory(() => GetKanbanUseCase(sl()));
-  sl.registerFactory(() => GetTaskInfoUseCase(sl()));
-  sl.registerFactory(() => UploadFileUseCase(sl()));
-  sl.registerFactory(() => CreateTaskInfoUseCase(sl()));
-  sl.registerFactory(() => DeleteTaskInfoUseCase(sl()));
-  sl.registerFactory(() => UpdateTaskInfoUseCase(sl()));
-  sl.registerFactory(() => GetKanbanUseCase(sl()));
-  sl.registerFactory(() => GetSubTasksUseCase(sl()));
-  sl.registerFactory(() => CreateSubTaskUseCase(sl()));
-  sl.registerFactory(() => SaveSubTaskUseCase(sl()));
-  sl.registerFactory(() => DeleteSubTaskUseCase(sl()));
-  // Bloc
+  // BLoC
   sl.registerFactory(
-    () => TaskmanagerBloc(
-      sl(), // AddTaskUseCase
-      sl(), // GetTasksUseCase
-      sl(), // GetEmployeesUseCase
-      sl(), // GetPrioritiesUseCase
-      sl(), // GetProjectsUseCase
-      sl(), // DeleteTaskUseCase
-      sl(), //getTaskInfoUseCase
-      sl(), // uploadFileUsecase
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      sl(),
-      // sl(), // any other usecase
+    () => CleanKathmanduBloc(
+      getSlidersUseCase: sl(),
+      getNoticesUseCase: sl(),
+      getRunningNoticeUseCase: sl(),
     ),
   );
 }

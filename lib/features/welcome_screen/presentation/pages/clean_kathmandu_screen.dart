@@ -1,40 +1,77 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:mero_din_app/features/welcome_screen/data/models/slider_model.dart';
-import 'package:mero_din_app/features/welcome_screen/data/repositories/slider_repo.dart';
-import 'package:mero_din_app/features/welcome_screen/presentation/widgets/kmc_notice_section.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
+import 'package:mero_din_app/core/theme/colors.dart';
 
-@RoutePage()
-class CleanKathmanduScreen extends StatefulWidget {
+import '../../data/datasources/clean_kathmandu_remote_datasource.dart';
+import '../../data/repositories/clean_kathmandu_repository_impl.dart';
+
+import '../../domain/repositories/clean_kathmandu_repository.dart';
+
+import '../../domain/usecases/get_sliders_usecase.dart';
+import '../../domain/usecases/get_notices_usecase.dart';
+import '../../domain/usecases/get_running_notice_usecase.dart';
+
+import '../bloc/clean_kathmandu_bloc.dart';
+import '../bloc/clean_kathmandu_event.dart';
+import '../bloc/clean_kathmandu_state.dart';
+
+import '../widgets/slider_widget.dart';
+import '../widgets/kmc_notice_section.dart';
+import '../widgets/running_notice_widget.dart';
+
+class CleanKathmanduScreen extends StatelessWidget {
   const CleanKathmanduScreen({super.key});
 
   @override
-  State<CleanKathmanduScreen> createState() => _CleanKathmanduScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        final remoteDataSource = CleanKathmanduRemoteDataSourceImpl(
+          client: http.Client(),
+        );
+
+        final CleanKathmanduRepository repository =
+            CleanKathmanduRepositoryImpl(
+          remoteDataSource: remoteDataSource,
+        );
+
+        final bloc = CleanKathmanduBloc(
+          getSlidersUseCase: GetSlidersUseCase(repository),
+          getNoticesUseCase: GetNoticesUseCase(repository),
+          getRunningNoticeUseCase: GetRunningNoticeUseCase(repository),
+        );
+
+        bloc.add(LoadSlidersEvent());
+        bloc.add(LoadNoticesEvent());
+        bloc.add(LoadRunningNoticeEvent());
+
+        return bloc;
+      },
+      child: const _CleanKathmanduView(),
+    );
+  }
 }
 
-class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
-  late Future<List<SliderModel>> sliderFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    sliderFuture = fetchSliders();
-  }
+class _CleanKathmanduView extends StatelessWidget {
+  const _CleanKathmanduView();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // HEADER
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 24,
+                ),
                 decoration: BoxDecoration(
-                  // color: AppColor.primaryDarkColor,
+                  color: AppColor.primaryDarkColor,
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(24),
                     bottomRight: Radius.circular(24),
@@ -52,14 +89,16 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(6),
                         child: Image.asset(
-                          "images/kmcLogo.png",
+                          "assets/images/kmcLogo.png",
                           fit: BoxFit.contain,
                         ),
                       ),
                     ),
                     const SizedBox(height: 16),
                     const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14,
+                      ),
                       child: Text(
                         "काठमाडौँ महानगरपालिका फोहोर व्यवस्थापन प्रणाली",
                         textAlign: TextAlign.center,
@@ -84,11 +123,11 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
 
               const SizedBox(height: 40),
 
-              /// Slider Section
-              FutureBuilder<List<SliderModel>>(
-                future: sliderFuture,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
+              // SLIDER SECTION
+              BlocBuilder<CleanKathmanduBloc, CleanKathmanduState>(
+                builder: (context, state) {
+                  if (state.sliderStatus == RequestStatus.loading ||
+                      state.sliderStatus == RequestStatus.initial) {
                     return const Padding(
                       padding: EdgeInsets.all(20),
                       child: Center(
@@ -97,16 +136,33 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
                     );
                   }
 
-                  if (snapshot.hasError) {
-                    return const SizedBox();
+                  if (state.sliderStatus == RequestStatus.failure) {
+                    return Center(
+                      child: Column(
+                        children: [
+                          const Text("Failed to load sliders"),
+                          TextButton.icon(
+                            onPressed: () {
+                              context.read<CleanKathmanduBloc>().add(
+                                    LoadSlidersEvent(),
+                                  );
+                            },
+                            icon: const Icon(Icons.refresh),
+                            label: const Text("Retry"),
+                          ),
+                        ],
+                      ),
+                    );
                   }
 
-                  if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                  if (state.sliders.isEmpty) {
                     return const SizedBox();
                   }
 
                   return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                    ),
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
@@ -120,9 +176,9 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        // child: SliderWidget(
-                        //   sliders: snapshot.data!,
-                        // ),
+                        child: SliderWidget(
+                          sliders: state.sliders,
+                        ),
                       ),
                     ),
                   );
@@ -131,7 +187,10 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
 
               const SizedBox(height: 40),
 
-              ///  Notice Section
+              // RUNNING NOTICE
+              const RunningNoticeWidget(),
+
+              // NOTICE SECTION
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
@@ -161,9 +220,11 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
 
               const SizedBox(height: 40),
 
-              ///  Feature Cards
+              // FEATURE CARDS
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                ),
                 child: GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -193,7 +254,7 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
 
               const SizedBox(height: 30),
 
-              /// Timeline Section
+              // TIMELINE
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
@@ -209,14 +270,14 @@ class _CleanKathmanduScreenState extends State<CleanKathmanduScreen> {
               const SizedBox(height: 20),
 
               Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: const EdgeInsets.all(10),
                 child: Column(
                   children: const [
                     TimeLine(
                       year: "1819",
                       title: "सफाई अड्डा",
                       description:
-                          "सुरुमा सारसफाइ अड्डा (काठमाडौँ महानगरपालिका) को रूपमा स्थापना गरिएको। ",
+                          "सुरुमा सारसफाइ अड्डा (काठमाडौँ महानगरपालिका) को रूपमा स्थापना गरिएको।",
                       isLeft: true,
                     ),
                     TimeLine(
@@ -327,31 +388,6 @@ class FeatureCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class TimelineTile extends StatelessWidget {
-  final String year;
-  final String description;
-
-  const TimelineTile({
-    super.key,
-    required this.year,
-    required this.description,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: Colors.green,
-        child: Text(
-          year,
-          style: const TextStyle(fontSize: 10, color: Colors.white),
-        ),
-      ),
-      title: Text(description),
     );
   }
 }

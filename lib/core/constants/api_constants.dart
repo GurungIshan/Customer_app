@@ -2,7 +2,11 @@ class ApiConstants {
   // static const String baseUrl = 'http://10.0.2.2:5054';
   // static const String baseUrl = 'https://merodinapi.soft-acc.com';
 
-  static const String baseUrl = 'https://env-dashboard-api.upcodenepal.com';
+  // static const String baseUrl = 'https://env-dashboard-api.upcodenepal.com';
+
+  static const String baseUrl = "https://kmc-clientauth.soft-acc.com";
+  static const String envBaseURL = "https://env-dashboard-api.upcodenepal.com";
+
 
   // static const String baseUrl = 'https://10.0.2.2:44319';
   // static const String baseUrl = 'http://202.51.74.36:9175';
@@ -56,23 +60,18 @@ class ApiConstants {
   static const String getNotes = '/api/v1/Notes/GetNotesByTeamInfoID';
   static const String resetPassword = '/Users/ResetPassword';
   static const String forgetPassword = '/Users/ForgotPassword';
+  
   static const String taskbaseUrl = 'https://env-dashboard-api.upcodenepal.com';
-  // static const String getProjects =
-  //     '/api/TaskManagement/ProjectInfo/ServerSearch';
-
   static const String getProjects = '/api/Task/List';
-
   static const String getPriorities = '/api/Task/TaskInfo/GetPriorityList';
   static const String addProject = '/api/Task/Save';
   static const String deleteProject = '/api/Task/Delete';
   static const String fetchEmployees = '/api/GetClusterWiseEmployee';
-  // static const String getTimeline = '/api/TaskManagementReport/TimeLineView';
   static const String getKanban = '/api/Task/TaskInfo/stages-with-tasks';
   static const String getTaskInfo = '/api/Task/TaskInfo/List';
   static const String addTaskInfo = '/api/Task/TaskInfo/Save';
   static const String uploadFile = '/api/UploadFile';
   static const String deleteTaskInfo = '/api/Task/TaskInfo/Delete';
-  static const String getSubTask =
-      '/api/Task/SubTask/List';
+  static const String getSubTask = '/api/Task/SubTask/List';
   static const String addSubTask = '/api/Task/SubTask/Save';
 }

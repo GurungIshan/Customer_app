@@ -5,8 +5,7 @@ import 'package:mero_din_app/features/auth/presentation/pages/signup_screen.dart
 import 'package:mero_din_app/features/currentTeamInfo/domain/entities/current_team_info_entity.dart';
 import 'package:mero_din_app/features/currentTeamInfo/presentation/pages/team_member_detail.dart';
 import 'package:mero_din_app/features/home_screen/Presentation/pages/home_page.dart';
-import 'package:mero_din_app/features/taskmanager/presentation/pages/taskmanager_page.dart';
-import 'package:mero_din_app/features/teamInfo/presentation/widgets/welcome_screen/presentation/pages/clean_kathmandu_screen.dart';
+import 'package:mero_din_app/features/welcome_screen/presentation/pages/clean_kathmandu_screen.dart';
 
 import '../../splash_screen.dart';
 
@@ -22,7 +21,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/SignUp', page: SignUpRoute.page),
 
     AutoRoute(path: '/TeamMemberDetail', page: TeamMemberDetailRoute.page),
-    AutoRoute(path: '/TaskManager', page: TaskmanagerRoute.page),
+    // AutoRoute(path: '/TaskManager', page: TaskmanagerRoute.page),
     AutoRoute(
   path: '/CleanKathmandu',
   page: CleanKathmanduRoute.page,

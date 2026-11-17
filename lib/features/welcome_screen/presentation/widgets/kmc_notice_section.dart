@@ -1,39 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:mero_din_app/features/welcome_screen/data/models/notice_model.dart';
-import 'package:mero_din_app/features/welcome_screen/presentation/widgets/html_preview.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class NoticeSection extends StatefulWidget {
+import '../../domain/entities/notice_entity.dart';
+import '../bloc/clean_kathmandu_bloc.dart';
+import '../bloc/clean_kathmandu_event.dart';
+import '../bloc/clean_kathmandu_state.dart';
+import 'html_preview.dart';
+
+class NoticeSection extends StatelessWidget {
   const NoticeSection({super.key});
 
   @override
-  State<NoticeSection> createState() => _NoticeSectionState();
-}
-
-class _NoticeSectionState extends State<NoticeSection> {
-  late final Future<List<NoticeModel>> _notices;
-
-  @override
-  void initState() {
-    super.initState();
-    // _notices = NoticeService().fetchNotices();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<NoticeModel>>(
-      future: _notices,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+    return BlocBuilder<CleanKathmanduBloc, CleanKathmanduState>(
+      builder: (context, state) {
+        if (state.noticeStatus == RequestStatus.loading) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
           );
         }
 
-        if (snapshot.hasError) {
+        if (state.noticeStatus == RequestStatus.failure) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 32,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -62,9 +58,9 @@ class _NoticeSectionState extends State<NoticeSection> {
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: () {
-                      setState(() {
-                        // _notices = NoticeService().fetchNotices();
-                      });
+                      context.read<CleanKathmanduBloc>().add(
+                            LoadNoticesEvent(),
+                          );
                     },
                     icon: const Icon(Icons.refresh),
                     label: const Text("Retry"),
@@ -75,11 +71,19 @@ class _NoticeSectionState extends State<NoticeSection> {
           );
         }
 
-        final list = snapshot.data ?? [];
-        if (list.isEmpty) {
+        if (state.noticeStatus == RequestStatus.initial) {
+          return const SizedBox();
+        }
+
+        final notices = state.notices;
+
+        if (notices.isEmpty) {
           return Center(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 32,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -101,7 +105,7 @@ class _NoticeSectionState extends State<NoticeSection> {
                     "There are currently no notices to display. Please check back later.",
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.grey,
+                      color: Colors.grey.shade600,
                       fontSize: 14,
                     ),
                   ),
@@ -112,9 +116,9 @@ class _NoticeSectionState extends State<NoticeSection> {
         }
 
         return Column(
-          children: list
-              .map((notice) => _NoticeCard(notice: notice))
-              .toList(growable: false),
+          children: notices.map((notice) {
+            return _NoticeCard(notice: notice);
+          }).toList(),
         );
       },
     );
@@ -122,36 +126,48 @@ class _NoticeSectionState extends State<NoticeSection> {
 }
 
 class _NoticeCard extends StatelessWidget {
-  final NoticeModel notice;
+  final NoticeEntity notice;
 
-  const _NoticeCard({required this.notice});
+  const _NoticeCard({
+    required this.notice,
+  });
 
   void _openPreview(BuildContext context) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => _NoticeBottomSheet(notice: notice),
+      builder: (ctx) => _NoticeBottomSheet(
+        notice: notice,
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 8,
+      ),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.green.shade50,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.green.shade200),
+        border: Border.all(
+          color: Colors.green.shade200,
+        ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.notifications_active, color: Colors.green),
+          const Icon(
+            Icons.notifications_active,
+            color: Colors.green,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              notice.title ?? '',
+              notice.title,
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -162,7 +178,10 @@ class _NoticeCard extends StatelessWidget {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 6,
+              ),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               shape: RoundedRectangleBorder(
@@ -170,7 +189,10 @@ class _NoticeCard extends StatelessWidget {
               ),
             ),
             onPressed: () => _openPreview(context),
-            child: const Text('Preview', style: TextStyle(fontSize: 12)),
+            child: const Text(
+              'Preview',
+              style: TextStyle(fontSize: 12),
+            ),
           ),
         ],
       ),
@@ -179,9 +201,11 @@ class _NoticeCard extends StatelessWidget {
 }
 
 class _NoticeBottomSheet extends StatelessWidget {
-  final NoticeModel notice;
+  final NoticeEntity notice;
 
-  const _NoticeBottomSheet({required this.notice});
+  const _NoticeBottomSheet({
+    required this.notice,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -189,13 +213,18 @@ class _NoticeBottomSheet extends StatelessWidget {
       height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(20),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 10, right: 4),
+            padding: const EdgeInsets.only(
+              top: 10,
+              right: 4,
+            ),
             child: Row(
               children: [
                 const Spacer(),
@@ -216,12 +245,14 @@ class _NoticeBottomSheet extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  notice.title ?? '',
+                  notice.title,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -235,12 +266,16 @@ class _NoticeBottomSheet extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.green),
+                    border: Border.all(
+                      color: Colors.green,
+                    ),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    'Valid: ${notice.validFrom ?? '-'} – ${notice.validTo ?? '-'}',
-                    style: const TextStyle(fontWeight: FontWeight.w500),
+                    'Valid: ${notice.validFrom} – ${notice.validTo}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],
@@ -249,7 +284,7 @@ class _NoticeBottomSheet extends StatelessWidget {
           const SizedBox(height: 12),
           Expanded(
             child: HtmlPreview(
-              htmlData: notice.description ?? '',
+              htmlData: notice.description,
             ),
           ),
         ],
