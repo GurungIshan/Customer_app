@@ -7,7 +7,6 @@ class ApiConstants {
   static const String baseUrl = "https://kmc-clientauth.soft-acc.com";
   static const String envBaseURL = "https://env-dashboard-api.upcodenepal.com";
 
-
   // static const String baseUrl = 'https://10.0.2.2:44319';
   // static const String baseUrl = 'http://202.51.74.36:9175';
 
@@ -60,7 +59,7 @@ class ApiConstants {
   static const String getNotes = '/api/v1/Notes/GetNotesByTeamInfoID';
   static const String resetPassword = '/Users/ResetPassword';
   static const String forgetPassword = '/Users/ForgotPassword';
-  
+
   static const String taskbaseUrl = 'https://env-dashboard-api.upcodenepal.com';
   static const String getProjects = '/api/Task/List';
   static const String getPriorities = '/api/Task/TaskInfo/GetPriorityList';
@@ -74,4 +73,8 @@ class ApiConstants {
   static const String deleteTaskInfo = '/api/Task/TaskInfo/Delete';
   static const String getSubTask = '/api/Task/SubTask/List';
   static const String addSubTask = '/api/Task/SubTask/Save';
+
+  static const String activitySection = "/api/Activity/ServerSearch";
+  static const String saveFeedbackPublic = "/SaveCustomerFeedback";
+  static const String filterCustomerFeedback = "/user/FilterCustomerFeedback";
 }

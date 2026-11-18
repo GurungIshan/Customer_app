@@ -1,7 +1,7 @@
 
-import '../../domain/entities/slider_entity.dart';
-import '../../domain/entities/notice_entity.dart';
-import '../../domain/entities/running_notice_entity.dart';
+import '../../../domain/entities/slider_entity.dart';
+import '../../../domain/entities/notice_entity.dart';
+import '../../../domain/entities/running_notice_entity.dart';
 
 enum RequestStatus {
   initial,

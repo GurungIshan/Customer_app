@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/notice_entity.dart';
-import '../bloc/clean_kathmandu_bloc.dart';
-import '../bloc/clean_kathmandu_event.dart';
-import '../bloc/clean_kathmandu_state.dart';
+import '../bloc/bloc/clean_kathmandu_bloc.dart';
+import '../bloc/events/clean_kathmandu_event.dart';
+import '../bloc/states/clean_kathmandu_state.dart';
 import 'html_preview.dart';
 
 class NoticeSection extends StatelessWidget {

@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_notices_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_running_notice_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_sliders_usecase.dart';
-import 'clean_kathmandu_event.dart';
-import 'clean_kathmandu_state.dart';
+import '../events/clean_kathmandu_event.dart';
+import '../states/clean_kathmandu_state.dart';
 
 class CleanKathmanduBloc
     extends Bloc<CleanKathmanduEvent, CleanKathmanduState> {

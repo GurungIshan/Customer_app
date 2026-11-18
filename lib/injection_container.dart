@@ -1,18 +1,30 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:mero_din_app/core/constants/api_constants.dart';
 import 'package:mero_din_app/core/network/dio_provider.dart';
 import 'package:mero_din_app/core/services/signalr_service.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/forget_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
+import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
+import 'package:mero_din_app/features/feedback/data/repositories/feedback_repository_impl.dart';
+import 'package:mero_din_app/features/feedback/domain/repo/feedback_repository.dart';
+import 'package:mero_din_app/features/feedback/domain/usecases/get_customer_feedback_usecase.dart';
+import 'package:mero_din_app/features/feedback/domain/usecases/save_public_feedback_usecase.dart';
+import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
+import 'package:mero_din_app/features/welcome_screen/data/datasources/activity_remote_datasource.dart';
 import 'package:mero_din_app/features/welcome_screen/data/datasources/clean_kathmandu_remote_datasource.dart';
+import 'package:mero_din_app/features/welcome_screen/data/repositories/activity_repository_impl.dart';
 import 'package:mero_din_app/features/welcome_screen/data/repositories/clean_kathmandu_repository_impl.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/repositories/activity_repo.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/repositories/clean_kathmandu_repository.dart';
+import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_activities_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_notices_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_running_notice_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_sliders_usecase.dart';
-import 'package:mero_din_app/features/welcome_screen/presentation/bloc/clean_kathmandu_bloc.dart';
+import 'package:mero_din_app/features/welcome_screen/presentation/bloc/bloc/activity_bloc.dart';
+import 'package:mero_din_app/features/welcome_screen/presentation/bloc/bloc/clean_kathmandu_bloc.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -69,15 +81,11 @@ Future<void> init() async {
 
   // Data Source
   sl.registerLazySingleton<CleanKathmanduRemoteDataSource>(
-    () => CleanKathmanduRemoteDataSourceImpl(
-      client: sl(),
-    ),
+    () => CleanKathmanduRemoteDataSourceImpl(client: sl()),
   );
   // Repository
   sl.registerLazySingleton<CleanKathmanduRepository>(
-    () => CleanKathmanduRepositoryImpl(
-      remoteDataSource: sl(),
-    ),
+    () => CleanKathmanduRepositoryImpl(remoteDataSource: sl()),
   );
   sl.registerLazySingleton(() => GetRunningNoticeUseCase(sl()));
   sl.registerLazySingleton(() => GetSlidersUseCase(sl()));
@@ -89,6 +97,46 @@ Future<void> init() async {
       getSlidersUseCase: sl(),
       getNoticesUseCase: sl(),
       getRunningNoticeUseCase: sl(),
+    ),
+  );
+
+  // Activity
+  sl.registerLazySingleton<ActivityRemoteDataSource>(
+    () => ActivityRemoteDataSourceImpl(
+      dio: sl<Dio>(),
+      activityUrl: '${ApiConstants.envBaseURL}${ApiConstants.activitySection}',
+      imageBaseUrl: ApiConstants.baseUrl,
+    ),
+  );
+
+  sl.registerLazySingleton<ActivityRepository>(
+    () => ActivityRepositoryImpl(remoteDataSource: sl()),
+  );
+
+  sl.registerLazySingleton(() => GetActivitiesUseCase(sl()));
+
+  sl.registerFactory(() => ActivityBloc(getActivitiesUseCase: sl()));
+
+  // Feedback Data Source
+  sl.registerLazySingleton<FeedbackRemoteDataSource>(
+    () => FeedbackRemoteDataSourceImpl(dio: sl<Dio>()),
+  );
+
+  // Feedback Repository
+  sl.registerLazySingleton<FeedbackRepository>(
+    () => FeedbackRepositoryImpl(remoteDataSource: sl()),
+  );
+
+  // Feedback Use Cases
+  sl.registerLazySingleton(() => SavePublicFeedbackUseCase(repository: sl()));
+
+  sl.registerLazySingleton(() => GetCustomerFeedbackUseCase(repository: sl()));
+
+  // Feedback Bloc
+  sl.registerFactory(
+    () => FeedbackBloc(
+      savePublicFeedbackUseCase: sl(),
+      getCustomerFeedbackUseCase: sl(),
     ),
   );
 }

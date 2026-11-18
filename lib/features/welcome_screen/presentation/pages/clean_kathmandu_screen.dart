@@ -1,25 +1,22 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:mero_din_app/core/theme/colors.dart';
-
 import '../../data/datasources/clean_kathmandu_remote_datasource.dart';
 import '../../data/repositories/clean_kathmandu_repository_impl.dart';
-
 import '../../domain/repositories/clean_kathmandu_repository.dart';
-
 import '../../domain/usecases/get_sliders_usecase.dart';
 import '../../domain/usecases/get_notices_usecase.dart';
 import '../../domain/usecases/get_running_notice_usecase.dart';
-
-import '../bloc/clean_kathmandu_bloc.dart';
-import '../bloc/clean_kathmandu_event.dart';
-import '../bloc/clean_kathmandu_state.dart';
-
+import '../bloc/bloc/clean_kathmandu_bloc.dart';
+import '../bloc/events/clean_kathmandu_event.dart';
+import '../bloc/states/clean_kathmandu_state.dart';
 import '../widgets/slider_widget.dart';
 import '../widgets/kmc_notice_section.dart';
 import '../widgets/running_notice_widget.dart';
 
+@RoutePage()
 class CleanKathmanduScreen extends StatelessWidget {
   const CleanKathmanduScreen({super.key});
 
@@ -32,9 +29,7 @@ class CleanKathmanduScreen extends StatelessWidget {
         );
 
         final CleanKathmanduRepository repository =
-            CleanKathmanduRepositoryImpl(
-          remoteDataSource: remoteDataSource,
-        );
+            CleanKathmanduRepositoryImpl(remoteDataSource: remoteDataSource);
 
         final bloc = CleanKathmanduBloc(
           getSlidersUseCase: GetSlidersUseCase(repository),
@@ -67,9 +62,7 @@ class _CleanKathmanduView extends StatelessWidget {
               // HEADER
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 24,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 24),
                 decoration: BoxDecoration(
                   color: AppColor.primaryDarkColor,
                   borderRadius: const BorderRadius.only(
@@ -96,9 +89,7 @@ class _CleanKathmanduView extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     const Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 14),
                       child: Text(
                         "काठमाडौँ महानगरपालिका फोहोर व्यवस्थापन प्रणाली",
                         textAlign: TextAlign.center,
@@ -112,10 +103,7 @@ class _CleanKathmanduView extends StatelessWidget {
                     const SizedBox(height: 6),
                     const Text(
                       "दिगो र आधुनिक प्रणाली विभाग",
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.white70,
-                      ),
+                      style: TextStyle(fontSize: 15, color: Colors.white70),
                     ),
                   ],
                 ),
@@ -130,9 +118,7 @@ class _CleanKathmanduView extends StatelessWidget {
                       state.sliderStatus == RequestStatus.initial) {
                     return const Padding(
                       padding: EdgeInsets.all(20),
-                      child: Center(
-                        child: CircularProgressIndicator(),
-                      ),
+                      child: Center(child: CircularProgressIndicator()),
                     );
                   }
 
@@ -144,8 +130,8 @@ class _CleanKathmanduView extends StatelessWidget {
                           TextButton.icon(
                             onPressed: () {
                               context.read<CleanKathmanduBloc>().add(
-                                    LoadSlidersEvent(),
-                                  );
+                                LoadSlidersEvent(),
+                              );
                             },
                             icon: const Icon(Icons.refresh),
                             label: const Text("Retry"),
@@ -160,9 +146,7 @@ class _CleanKathmanduView extends StatelessWidget {
                   }
 
                   return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
@@ -176,9 +160,7 @@ class _CleanKathmanduView extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: SliderWidget(
-                          sliders: state.sliders,
-                        ),
+                        child: SliderWidget(sliders: state.sliders),
                       ),
                     ),
                   );
@@ -209,10 +191,7 @@ class _CleanKathmanduView extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   "काठमाडौं महानगरपालिकाद्वारा प्रकाशित नवीनतम सूचनाहरू यहाँ उपलब्ध छन्।",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.black54,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.black54),
                 ),
               ),
 
@@ -222,9 +201,7 @@ class _CleanKathmanduView extends StatelessWidget {
 
               // FEATURE CARDS
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -244,10 +221,7 @@ class _CleanKathmanduView extends StatelessWidget {
                       icon: Icons.favorite,
                       title: "Community Investment",
                     ),
-                    FeatureCard(
-                      icon: Icons.newspaper,
-                      title: "News Release",
-                    ),
+                    FeatureCard(icon: Icons.newspaper, title: "News Release"),
                   ],
                 ),
               ),
@@ -358,19 +332,13 @@ class FeatureCard extends StatelessWidget {
   final IconData icon;
   final String title;
 
-  const FeatureCard({
-    super.key,
-    required this.icon,
-    required this.title,
-  });
+  const FeatureCard({super.key, required this.icon, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Colors.green, Colors.teal],
-        ),
+        gradient: const LinearGradient(colors: [Colors.green, Colors.teal]),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -467,10 +435,7 @@ class TimeLine extends StatelessWidget {
         color: Colors.green.shade50,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 5,
-          )
+          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 5),
         ],
       ),
       child: Column(
@@ -488,18 +453,12 @@ class TimeLine extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             description,
-            style: const TextStyle(
-              fontSize: 13,
-              color: Colors.black54,
-            ),
+            style: const TextStyle(fontSize: 13, color: Colors.black54),
             softWrap: true,
           ),
         ],

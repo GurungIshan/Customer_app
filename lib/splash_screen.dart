@@ -23,7 +23,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    context.router.replace(const CleanKathmanduRoute());
+    context.router.replace(const NavigationBarRoute());
   }
 
   @override
@@ -56,7 +56,6 @@ class _SplashScreenState extends State<SplashScreen> {
               //   //   fit: BoxFit.contain,
               //   // ),
               // ),
-
               const SizedBox(height: 24),
 
               // // App Name
@@ -86,9 +85,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 width: 32,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    Color(0xFF2E7D32),
-                  ),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2E7D32)),
                 ),
               ),
 
