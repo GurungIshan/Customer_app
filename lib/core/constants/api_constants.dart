@@ -77,4 +77,10 @@ class ApiConstants {
   static const String activitySection = "/api/Activity/ServerSearch";
   static const String saveFeedbackPublic = "/SaveCustomerFeedback";
   static const String filterCustomerFeedback = "/user/FilterCustomerFeedback";
+  static const String saveRequestWasteCollectionPublic =
+      "/SaveRequestWasteCollection";
+        static const String saveRequestWasteCollection =
+      "/user/SaveRequestWasteCollection";
+  static const String filterWasteRequestCollection =
+      "/user/FilterRequestWasteCollection";
 }

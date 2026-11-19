@@ -18,6 +18,13 @@ class FeedbackPagePublic extends StatefulWidget {
 }
 
 class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
+  // ---- UI constants (plain colors) ----
+  static const Color _pageBg = Color(0xFFF5F6F8);
+  static const Color _cardBorder = Color(0xFFE3E6EA);
+  static const Color _fieldBorder = Color(0xFFCBD0D6);
+  static const Color _textDark = Color(0xFF1F2937);
+  static const Color _textMuted = Color(0xFF6B7280);
+
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
@@ -50,8 +57,6 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-
-      // Set status bar appearance if required.
     });
   }
 
@@ -143,11 +148,16 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           title: const Text('Success'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('Your Submit Id is:'),
+              const SizedBox(height: 6),
               Text(
                 submitId,
                 style: const TextStyle(
@@ -171,6 +181,54 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // UI helpers
+  // ---------------------------------------------------------------------------
+
+  OutlineInputBorder _outline(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  InputDecoration _decoration(
+    String label, {
+    IconData? prefixIcon,
+    Widget? suffixIcon,
+    bool alignLabelWithHint = false,
+  }) {
+    return InputDecoration(
+      labelText: label,
+      alignLabelWithHint: alignLabelWithHint,
+      labelStyle: const TextStyle(fontSize: 15, color: _textMuted),
+      floatingLabelStyle: TextStyle(
+        fontSize: 15,
+        color: AppColor.primaryColor,
+        fontWeight: FontWeight.w500,
+      ),
+      prefixIcon: prefixIcon == null
+          ? null
+          : Icon(prefixIcon, size: 20, color: _textMuted),
+      suffixIcon: suffixIcon,
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      border: _outline(_fieldBorder),
+      enabledBorder: _outline(_fieldBorder),
+      focusedBorder: _outline(AppColor.primaryColor, width: 1.6),
+      errorBorder: _outline(Colors.red.shade400),
+      focusedErrorBorder: _outline(Colors.red.shade400, width: 1.6),
+    );
+  }
+
+  Widget _group(List<Widget> children) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: children,
+    );
+  }
+
   Widget _buildTextField(
     String label,
     TextEditingController controller,
@@ -183,15 +241,16 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
       controller: controller,
       keyboardType: textInputType,
       maxLines: lines,
-      style: const TextStyle(fontSize: 16),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: const TextStyle(
-          fontSize: 23,
-          fontWeight: FontWeight.normal,
-        ),
-        suffixIcon: suffixIcon,
-        border: const OutlineInputBorder(),
+      style: const TextStyle(fontSize: 16, color: _textDark),
+      decoration: _decoration(
+        label,
+        suffixIcon: suffixIcon == null
+            ? null
+            : IconTheme(
+                data: const IconThemeData(color: _textMuted, size: 20),
+                child: suffixIcon,
+              ),
+        alignLabelWithHint: lines > 1,
       ),
       validator: validator,
     );
@@ -200,11 +259,12 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
   Widget _buildPageNavigationDropdown() {
     return DropdownButtonFormField<String>(
       value: 'feedback',
-      decoration: const InputDecoration(
-        labelText: 'पृष्ठ छान्नुहोस्',
-        prefixIcon: Icon(Icons.swap_horiz),
-        border: OutlineInputBorder(),
-      ),
+      isExpanded: true,
+      icon: const Icon(Icons.keyboard_arrow_down, color: _textMuted),
+      dropdownColor: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      style: const TextStyle(fontSize: 16, color: _textDark),
+      decoration: _decoration('पृष्ठ छान्नुहोस्', prefixIcon: Icons.swap_horiz),
       items: const [
         DropdownMenuItem(
           value: 'feedback',
@@ -226,12 +286,14 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: _pageBg,
       appBar: AppBar(
         title: const Text(
           'प्रतिक्रिया / गुनाशो',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
+        elevation: 0,
         backgroundColor: AppColor.primaryColor,
       ),
       body: SafeArea(
@@ -273,178 +335,217 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
               child: Form(
                 key: formKey,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildPageNavigationDropdown(),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: _cardBorder),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildPageNavigationDropdown(),
 
-                      const SizedBox(height: 25),
+                        const SizedBox(height: 20),
 
-                      const Text(
-                        'प्रतिक्रिया / गुनाशो विवरण',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(height: 6),
-
-                      Text(
-                        'आफ्नो सुझाव वा गुनासो यहाँ लेख्नुहोस्',
-                        style: TextStyle(
-                          color: Colors.black.withOpacity(0.6),
-                          fontSize: 14,
-                        ),
-                      ),
-
-                      const SizedBox(height: 30),
-
-                      DropdownButtonFormField<String>(
-                        value: selectedWard,
-                        decoration: const InputDecoration(
-                          labelText: 'वर्ड नम्बर',
-                          border: OutlineInputBorder(),
-                        ),
-                        items: List.generate(
-                          32,
-                          (index) => DropdownMenuItem(
-                            value: '${index + 1}',
-                            child: Text('${index + 1}'),
+                        const Text(
+                          'प्रतिक्रिया / गुनाशो विवरण',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: _textDark,
                           ),
                         ),
-                        onChanged: (value) {
-                          setState(() {
-                            selectedWard = value;
-                            selectedCluster = value == null
-                                ? null
-                                : getClusterFromWard(int.parse(value));
-                          });
-                        },
-                        validator: (value) {
-                          if (value == null) {
-                            return 'वर्ड नम्बर आवश्यक छ';
-                          }
-                          return null;
-                        },
-                      ),
 
-                      const SizedBox(height: 30),
+                        const SizedBox(height: 4),
 
-                      _buildTextField(
-                        'पुरा नाम',
-                        nameController,
-                        1,
-                        textInputType: TextInputType.name,
-                        suffixIcon: const Icon(
-                          Icons.person_add_outlined,
-                          size: 18,
+                        const Text(
+                          'आफ्नो सुझाव वा गुनासो यहाँ लेख्नुहोस्',
+                          style: TextStyle(color: _textMuted, fontSize: 14),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'नाम आवश्यक छ';
-                          }
-                          return null;
-                        },
-                      ),
 
-                      const SizedBox(height: 20),
+                        const SizedBox(height: 20),
 
-                      _buildTextField(
-                        'सम्पर्क नम्बर',
-                        phoneController,
-                        1,
-                        textInputType: TextInputType.number,
-                        suffixIcon: const Icon(
-                          Icons.phone_android_outlined,
-                          size: 18,
-                        ),
-                        validator: phoneValidator,
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      _buildTextField(
-                        'इमेल ठेगाना',
-                        emailController,
-                        1,
-                        textInputType: TextInputType.emailAddress,
-                        suffixIcon: const Icon(Icons.email_outlined, size: 18),
-                        validator: emailValidator,
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black54),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: DropdownButton<String>(
-                          value: feedbackType == 1 ? 'सुझाव' : 'गुनासो',
-                          isExpanded: true,
-                          underline: const SizedBox(),
-                          onChanged: (value) {
-                            if (value != null) {
+                        // ---- Location ----
+                        _group([
+                          DropdownButtonFormField<String>(
+                            value: selectedWard,
+                            isExpanded: true,
+                            menuMaxHeight: 300,
+                            icon: const Icon(
+                              Icons.keyboard_arrow_down,
+                              color: _textMuted,
+                            ),
+                            dropdownColor: Colors.white,
+                            borderRadius: BorderRadius.circular(8),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: _textDark,
+                            ),
+                            decoration: _decoration(
+                              'वर्ड नम्बर',
+                              prefixIcon: Icons.map_outlined,
+                            ),
+                            items: List.generate(
+                              32,
+                              (index) => DropdownMenuItem(
+                                value: '${index + 1}',
+                                child: Text('${index + 1}'),
+                              ),
+                            ),
+                            onChanged: (value) {
                               setState(() {
-                                feedbackType = value == 'सुझाव' ? 1 : 2;
+                                selectedWard = value;
+                                selectedCluster = value == null
+                                    ? null
+                                    : getClusterFromWard(int.parse(value));
                               });
-                            }
-                          },
-                          items: const [
-                            DropdownMenuItem(
-                              value: 'सुझाव',
-                              child: Text('सुझाव'),
-                            ),
-                            DropdownMenuItem(
-                              value: 'गुनासो',
-                              child: Text('गुनासो'),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      _buildTextField(
-                        'सन्देश',
-                        statementController,
-                        5,
-                        textInputType: TextInputType.multiline,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'विवरण आवश्यक छ';
-                          }
-                          return null;
-                        },
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColor.primaryColor,
+                            },
+                            validator: (value) {
+                              if (value == null) {
+                                return 'वर्ड नम्बर आवश्यक छ';
+                              }
+                              return null;
+                            },
                           ),
-                          onPressed: isSubmitting ? null : _submitFeedback,
-                          child: isSubmitting
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: const CircularProgressIndicator(
-                                    color: Colors.white,
+                        ]),
+
+                        const SizedBox(height: 16),
+
+                        // ---- Personal details ----
+                        _group([
+                          _buildTextField(
+                            'पुरा नाम',
+                            nameController,
+                            1,
+                            textInputType: TextInputType.name,
+                            suffixIcon: const Icon(Icons.person_add_outlined),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return 'नाम आवश्यक छ';
+                              }
+                              return null;
+                            },
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          _buildTextField(
+                            'सम्पर्क नम्बर',
+                            phoneController,
+                            1,
+                            textInputType: TextInputType.number,
+                            suffixIcon: const Icon(
+                              Icons.phone_android_outlined,
+                            ),
+                            validator: phoneValidator,
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          _buildTextField(
+                            'इमेल ठेगाना',
+                            emailController,
+                            1,
+                            textInputType: TextInputType.emailAddress,
+                            suffixIcon: const Icon(Icons.email_outlined),
+                            validator: emailValidator,
+                          ),
+                        ]),
+
+                        const SizedBox(height: 16),
+
+                        // ---- Feedback ----
+                        _group([
+                          DropdownButtonFormField<String>(
+                            value: feedbackType == 1 ? 'सुझाव' : 'गुनासो',
+                            isExpanded: true,
+                            icon: const Icon(
+                              Icons.keyboard_arrow_down,
+                              color: _textMuted,
+                            ),
+                            dropdownColor: Colors.white,
+                            borderRadius: BorderRadius.circular(8),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: _textDark,
+                            ),
+                            decoration: _decoration(
+                              'प्रकार',
+                              prefixIcon: Icons.category_outlined,
+                            ),
+                            onChanged: (value) {
+                              if (value != null) {
+                                setState(() {
+                                  feedbackType = value == 'सुझाव' ? 1 : 2;
+                                });
+                              }
+                            },
+                            items: const [
+                              DropdownMenuItem(
+                                value: 'सुझाव',
+                                child: Text('सुझाव'),
+                              ),
+                              DropdownMenuItem(
+                                value: 'गुनासो',
+                                child: Text('गुनासो'),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          _buildTextField(
+                            'सन्देश',
+                            statementController,
+                            5,
+                            textInputType: TextInputType.multiline,
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return 'विवरण आवश्यक छ';
+                              }
+                              return null;
+                            },
+                          ),
+                        ]),
+
+                        const SizedBox(height: 24),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: 50,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColor.primaryColor,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            onPressed: isSubmitting ? null : _submitFeedback,
+                            child: isSubmitting
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Text(
+                                    'सुरक्षित गर्नुहोस्',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                )
-                              : const Text(
-                                  'सुरक्षित गर्नुहोस्',
-                                  style: TextStyle(color: Colors.white),
-                                ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

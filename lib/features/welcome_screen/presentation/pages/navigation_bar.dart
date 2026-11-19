@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/waste_collection_bloc.dart';
+import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
+
+import 'package:mero_din_app/injection_container.dart';
+
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
+import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
+
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/activity_page.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/clean_kathmandu_screen.dart';
 
@@ -16,7 +24,7 @@ class _NavigationBarPageState extends State<NavigationBarPage> {
   int _selectedIndex = 0;
 
   void _onNavigate(int index) {
-    if (index < 0 || index >= 3) return;
+    if (index < 0 || index >= 5) return;
 
     setState(() {
       _selectedIndex = index;
@@ -25,43 +33,63 @@ class _NavigationBarPageState extends State<NavigationBarPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Replace these with the corresponding screens in your new project.
     final pages = <Widget>[
-      const CleanKathmanduScreen(),
-      const ActivityPage(),
-      FeedbackPagePublic(onNavigate: _onNavigate),
-      // const ClusterSelectionMapScreen(),
-      // WasteRequestScreen(onNavigate: _onNavigate),
+      const CleanKathmanduScreen(), // 0
+      const ActivityPage(), // 1
+      // Add your map page here      // 2
+      const SizedBox(), // Temporary placeholder
+      FeedbackPagePublic(
+        // 3
+        onNavigate: _onNavigate,
+      ),
+      WasteRequestScreen(
+        // 4
+        onNavigate: _onNavigate,
+      ),
     ];
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: IndexedStack(index: _selectedIndex, children: pages),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _onNavigate(0),
-        backgroundColor: const Color(0xFF2E7D32),
-        child: const Icon(Icons.home, color: Colors.white),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: BottomAppBar(
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 8,
-        color: const Color(0xFF2E7D32),
-        child: SizedBox(
-          height: 60,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                icon: Icons.local_activity,
-                label: 'Activity',
-                index: 1,
-              ),
-              _buildNavItem(icon: Icons.map, label: 'Map', index: 2),
-              const SizedBox(width: 40),
-              _buildNavItem(icon: Icons.feedback, label: 'Feedback', index: 3),
-              _buildNavItem(icon: Icons.login, label: 'Login', index: 4),
-            ],
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => sl<FeedbackBloc>()),
+        BlocProvider(create: (_) => sl<WasteCollectionBloc>()),
+      ],
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: IndexedStack(index: _selectedIndex, children: pages),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => _onNavigate(0),
+          backgroundColor: const Color(0xFF2E7D32),
+          child: const Icon(Icons.home, color: Colors.white),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: BottomAppBar(
+          shape: const CircularNotchedRectangle(),
+          notchMargin: 8,
+          color: const Color(0xFF2E7D32),
+          child: SizedBox(
+            height: 60,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildNavItem(
+                  icon: Icons.local_activity,
+                  label: 'Activity',
+                  index: 1,
+                ),
+                _buildNavItem(icon: Icons.map, label: 'Map', index: 2),
+                const SizedBox(width: 40),
+                _buildNavItem(
+                  icon: Icons.feedback,
+                  label: 'Feedback',
+                  index: 3,
+                ),
+                _buildNavItem(
+                  icon: Icons.login,
+                  label: 'Login',
+                  index: 0, // Change to your actual login index
+                ),
+              ],
+            ),
           ),
         ),
       ),

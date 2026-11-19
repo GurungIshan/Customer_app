@@ -8,11 +8,17 @@ import 'package:mero_din_app/features/auth/domain/usecases/forget_password_useca
 import 'package:mero_din_app/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
+import 'package:mero_din_app/features/feedback/data/datasource/waste_collection_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/repositories/feedback_repository_impl.dart';
+import 'package:mero_din_app/features/feedback/data/repositories/waste_collection_repository_impl.dart';
 import 'package:mero_din_app/features/feedback/domain/repo/feedback_repository.dart';
+import 'package:mero_din_app/features/feedback/domain/repo/waste_collection_repository.dart';
+import 'package:mero_din_app/features/feedback/domain/usecases/filter_waste_collection_usecase.dart';
 import 'package:mero_din_app/features/feedback/domain/usecases/get_customer_feedback_usecase.dart';
 import 'package:mero_din_app/features/feedback/domain/usecases/save_public_feedback_usecase.dart';
+import 'package:mero_din_app/features/feedback/domain/usecases/save_waste_collection_usecase.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
+import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/welcome_screen/data/datasources/activity_remote_datasource.dart';
 import 'package:mero_din_app/features/welcome_screen/data/datasources/clean_kathmandu_remote_datasource.dart';
 import 'package:mero_din_app/features/welcome_screen/data/repositories/activity_repository_impl.dart';
@@ -137,6 +143,28 @@ Future<void> init() async {
     () => FeedbackBloc(
       savePublicFeedbackUseCase: sl(),
       getCustomerFeedbackUseCase: sl(),
+    ),
+  );
+
+  // Waste Collection
+
+  sl.registerLazySingleton<WasteCollectionRemoteDataSource>(
+    () => WasteCollectionRemoteDataSourceImpl(dio: sl()),
+  );
+
+  sl.registerLazySingleton<WasteCollectionRepository>(
+    () => WasteCollectionRepositoryImpl(remoteDataSource: sl()),
+  );
+
+  sl.registerLazySingleton(() => SaveWasteCollectionUseCase(sl()));
+
+  sl.registerLazySingleton(() => FilterWasteCollectionUseCase(sl()));
+
+  sl.registerFactory(
+    () => WasteCollectionBloc(
+      saveWasteCollection: sl(),
+      filterWasteCollection: sl(),
+      repository: sl(),
     ),
   );
 }
