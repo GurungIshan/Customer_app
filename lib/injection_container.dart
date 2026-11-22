@@ -4,9 +4,18 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:mero_din_app/core/constants/api_constants.dart';
 import 'package:mero_din_app/core/network/dio_provider.dart';
 import 'package:mero_din_app/core/services/signalr_service.dart';
+import 'package:mero_din_app/features/auth/data/datasource/customer_auth_local_datasource.dart';
+import 'package:mero_din_app/features/auth/data/datasource/customer_auth_remote_datasource.dart';
+import 'package:mero_din_app/features/auth/data/repositories/customer_auth_repository_impl.dart';
+import 'package:mero_din_app/features/auth/domain/repositories/customer_auth_repository.dart';
+import 'package:mero_din_app/features/auth/domain/usecases/clear_customer_session_usecase.dart';
+import 'package:mero_din_app/features/auth/domain/usecases/customer_login_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/forget_password_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/reset_password_usecase.dart';
+import 'package:mero_din_app/features/auth/domain/usecases/save_customer_credentials_usecase.dart';
+import 'package:mero_din_app/features/auth/domain/usecases/save_customer_token_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
+import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/waste_collection_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/repositories/feedback_repository_impl.dart';
@@ -41,9 +50,8 @@ import 'core/services/auth_service.dart';
 import 'features/auth/data/datasource/auth_remote_datasource.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
-import 'features/auth/domain/usecases/change_password_usecase.dart';
 import 'features/auth/domain/usecases/login_usecase.dart';
-import 'features/auth/presentation/bloc/auth_bloc.dart';
+// import 'features/auth/presentation/bloc/auth_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -81,9 +89,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => ResetPasswordUsecase(sl()));
   sl.registerLazySingleton(() => ForgetPasswordUsecase(sl()));
 
-  sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
+  // sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
 
-  sl.registerFactory(() => AuthBloc(sl(), sl(), sl(), sl(), sl()));
+  // sl.registerFactory(() => AuthBloc(sl(), sl(), sl(), sl()));
 
   // Data Source
   sl.registerLazySingleton<CleanKathmanduRemoteDataSource>(
@@ -165,6 +173,49 @@ Future<void> init() async {
       saveWasteCollection: sl(),
       filterWasteCollection: sl(),
       repository: sl(),
+    ),
+  );
+  sl.registerLazySingleton<CustomerAuthRemoteDataSource>(
+    () => CustomerAuthRemoteDataSourceImpl(dio: sl<Dio>()),
+  );
+
+  sl.registerLazySingleton<CustomerAuthLocalDataSource>(
+    () => CustomerAuthLocalDataSourceImpl(
+      sharedPreferences: sl<SharedPreferences>(),
+      authService: sl<AuthService>(),
+    ),
+  );
+
+  sl.registerLazySingleton<CustomerAuthRepository>(
+    () => CustomerAuthRepositoryImpl(
+      remoteDataSource: sl<CustomerAuthRemoteDataSource>(),
+      localDataSource: sl<CustomerAuthLocalDataSource>(),
+    ),
+  );
+
+  sl.registerLazySingleton(
+    () => CustomerLoginUseCase(repository: sl<CustomerAuthRepository>()),
+  );
+
+  sl.registerLazySingleton(
+    () => SaveCustomerTokenUseCase(repository: sl<CustomerAuthRepository>()),
+  );
+
+  sl.registerLazySingleton(
+    () => SaveCustomerCredentialsUseCase(
+      repository: sl<CustomerAuthRepository>(),
+    ),
+  );
+
+  sl.registerLazySingleton(
+    () => ClearCustomerSessionUseCase(repository: sl<CustomerAuthRepository>()),
+  );
+  sl.registerFactory(
+    () => CustomerAuthBloc(
+      loginUseCase: sl<CustomerLoginUseCase>(),
+      saveTokenUseCase: sl<SaveCustomerTokenUseCase>(),
+      saveCredentialsUseCase: sl<SaveCustomerCredentialsUseCase>(),
+      clearSessionUseCase: sl<ClearCustomerSessionUseCase>(),
     ),
   );
 }

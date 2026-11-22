@@ -165,7 +165,7 @@ class HomePage extends StatelessWidget {
                       const SizedBox(height: 20),
                       ElevatedButton(
                         onPressed: () {
-                          context.router.replace(const LoginRoute());
+                          // context.router.replace(const LoginRoute());
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
@@ -186,7 +186,7 @@ class HomePage extends StatelessWidget {
                       const SizedBox(height: 10),
                       OutlinedButton(
                         onPressed: () {
-                          context.router.replace(const SignUpRoute());
+                          // context.router.replace(const SignUpRoute());
                         },
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size(double.infinity, 50),

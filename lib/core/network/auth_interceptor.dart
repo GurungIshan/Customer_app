@@ -31,7 +31,7 @@ class AuthInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (err.response?.statusCode == 401) {
       authService.clearToken();
-      RouterHelper.router.replace(const LoginRoute());
+      // RouterHelper.router.replace(const LoginRoute());
       // navigatorKey.currentState?.pushNamedAndRemoveUntil(
       //   '/login',
       //   (route) => false,

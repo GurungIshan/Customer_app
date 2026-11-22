@@ -106,20 +106,20 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [LoginPage]
-class LoginRoute extends PageRouteInfo<void> {
-  const LoginRoute({List<PageRouteInfo>? children})
-    : super(LoginRoute.name, initialChildren: children);
+// /// [LoginPage]
+// class LoginRoute extends PageRouteInfo<void> {
+//   const LoginRoute({List<PageRouteInfo>? children})
+//     : super(LoginRoute.name, initialChildren: children);
 
-  static const String name = 'LoginRoute';
+//   static const String name = 'LoginRoute';
 
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const LoginPage();
-    },
-  );
-}
+//   static PageInfo page = PageInfo(
+//     name,
+//     builder: (data) {
+//       return const LoginPage();
+//     },
+//   );
+// }
 
 /// generated route for
 /// [NavigationBarPage]
@@ -138,20 +138,20 @@ class NavigationBarRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [SignUpPage]
-class SignUpRoute extends PageRouteInfo<void> {
-  const SignUpRoute({List<PageRouteInfo>? children})
-    : super(SignUpRoute.name, initialChildren: children);
+// /// [SignUpPage]
+// class SignUpRoute extends PageRouteInfo<void> {
+//   const SignUpRoute({List<PageRouteInfo>? children})
+//     : super(SignUpRoute.name, initialChildren: children);
 
-  static const String name = 'SignUpRoute';
+//   static const String name = 'SignUpRoute';
 
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const SignUpPage();
-    },
-  );
-}
+//   static PageInfo page = PageInfo(
+//     name,
+//     builder: (data) {
+//       return const SignUpPage();
+//     },
+//   );
+// }
 
 /// generated route for
 /// [SplashScreen]

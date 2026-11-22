@@ -7,6 +7,30 @@ class ApiConstants {
   static const String baseUrl = "https://kmc-clientauth.soft-acc.com";
   static const String envBaseURL = "https://env-dashboard-api.upcodenepal.com";
 
+  // login
+  static const String login = "/CustomerToken";
+  static String token = "CUSTOMER_TOKEN";
+  static String refreshToken = "REFRESH_TOKEN";
+  static String adminToken = "ADMIN_TOKEN";
+  static String tokenExpire = "TOKEN_EXPIRE";
+
+  static const String cardNo = "";
+  static const String mobileNo = "";
+  static const String clientID = "ClientID";
+  static const String grantType = "";
+
+  static const Map<String, List<int>> clusterWardMap = {
+    "C1": [2, 3, 4, 5, 7],
+    "C2": [1, 11, 28, 29, 30],
+    "C3": [6, 8, 9],
+    "C4": [16, 17, 26],
+    "C5": [13, 14, 15],
+    "C6": [10, 31, 32],
+    "C7": [12, 18, 19, 21, 22, 23, 24, 25, 27],
+    "waste_test": [123],
+    "redis_test": [1234],
+  };
+
   // static const String baseUrl = 'https://10.0.2.2:44319';
   // static const String baseUrl = 'http://202.51.74.36:9175';
 
@@ -79,7 +103,7 @@ class ApiConstants {
   static const String filterCustomerFeedback = "/user/FilterCustomerFeedback";
   static const String saveRequestWasteCollectionPublic =
       "/SaveRequestWasteCollection";
-        static const String saveRequestWasteCollection =
+  static const String saveRequestWasteCollection =
       "/user/SaveRequestWasteCollection";
   static const String filterWasteRequestCollection =
       "/user/FilterRequestWasteCollection";
