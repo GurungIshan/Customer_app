@@ -1,10 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:mero_din_app/features/auth/domain/usecases/clear_customer_session_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/customer_login_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/save_customer_credentials_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/save_customer_token_usecase.dart';
-
 import 'package:mero_din_app/features/auth/presentation/bloc/event/customer_auth_event.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/state/customer_auth_state.dart';
 

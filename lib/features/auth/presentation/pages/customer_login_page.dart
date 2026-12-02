@@ -1,14 +1,17 @@
 import 'dart:io';
+import 'package:auto_route/auto_route.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mero_din_app/core/constants/api_constants.dart';
 import 'package:mero_din_app/core/constants/strings.dart';
+import 'package:mero_din_app/core/router/app_router.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/event/customer_auth_event.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/state/customer_auth_state.dart';
 import 'package:mero_din_app/features/auth/presentation/pages/otp_page.dart';
+import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/widget/show_custom_snack.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/navigation_bar.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -18,6 +21,7 @@ import '../../domain/entities/customer_login_entity.dart';
 const Color _kPrimary = Color(0xFF1565C0);
 const Color _kText = Color(0xFF1B2433);
 
+@RoutePage()
 class SignInPage2 extends StatefulWidget {
   const SignInPage2({
     super.key,
@@ -187,11 +191,9 @@ class _SignInPage2State extends State<SignInPage2> {
   }
 
   void _loadCustomerDataAndNavigate() {
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => const NavigationBarPage()),
-      (route) => false,
-    );
+    if (!mounted) return;
+
+    context.router.replaceAll([const CustomerDashboardRoute()]);
   }
 
   void _updateClusterFromWard(String value) {

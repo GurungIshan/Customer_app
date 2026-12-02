@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +10,7 @@ import 'package:mero_din_app/features/feedback/presentation/bloc/state/waste_col
 import 'package:mero_din_app/features/feedback/presentation/widget/show_custom_snack.dart';
 import 'package:nepali_date_picker/nepali_date_picker.dart';
 
+@RoutePage()
 class WasteRequestScreen extends StatefulWidget {
   const WasteRequestScreen({super.key, this.onNavigate});
 

@@ -16,6 +16,11 @@ import 'package:mero_din_app/features/auth/domain/usecases/save_customer_credent
 import 'package:mero_din_app/features/auth/domain/usecases/save_customer_token_usecase.dart';
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
+import 'package:mero_din_app/features/customer/data/datasource/customer_dashboard_remote_datasource.dart';
+import 'package:mero_din_app/features/customer/data/repositories/customer_dashboard_repository_impl.dart';
+import 'package:mero_din_app/features/customer/domain/repo/customer_dashboard_repository.dart';
+import 'package:mero_din_app/features/customer/domain/usecases/get_customer_usecase.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/customer_dashboard_bloc.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/waste_collection_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/repositories/feedback_repository_impl.dart';
@@ -40,13 +45,10 @@ import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_running
 import 'package:mero_din_app/features/welcome_screen/domain/usecases/get_sliders_usecase.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/bloc/bloc/activity_bloc.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/bloc/bloc/clean_kathmandu_bloc.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'core/network/network_info.dart';
 import 'core/network/network_info_impl.dart';
 import 'core/services/auth_service.dart';
-
 import 'features/auth/data/datasource/auth_remote_datasource.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
@@ -216,6 +218,29 @@ Future<void> init() async {
       saveTokenUseCase: sl<SaveCustomerTokenUseCase>(),
       saveCredentialsUseCase: sl<SaveCustomerCredentialsUseCase>(),
       clearSessionUseCase: sl<ClearCustomerSessionUseCase>(),
+    ),
+  );
+
+  // Customer Dashboard
+  sl.registerLazySingleton<CustomerDashboardRemoteDataSource>(
+    () => CustomerDashboardRemoteDataSourceImpl(dio: sl<Dio>()),
+  );
+
+  sl.registerLazySingleton<CustomerDashboardRepository>(
+    () => CustomerDashboardRepositoryImpl(
+      remoteDataSource: sl<CustomerDashboardRemoteDataSource>(),
+    ),
+  );
+
+  sl.registerLazySingleton(
+    () => GetCustomerDashboardUseCase(
+      repository: sl<CustomerDashboardRepository>(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => CustomerDashboardBloc(
+      getDashboardUseCase: sl<GetCustomerDashboardUseCase>(),
     ),
   );
 }

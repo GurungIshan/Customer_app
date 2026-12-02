@@ -90,6 +90,82 @@ class CleanKathmanduRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [CustomerDashboardPage]
+class CustomerDashboardRoute extends PageRouteInfo<void> {
+  const CustomerDashboardRoute({List<PageRouteInfo>? children})
+    : super(CustomerDashboardRoute.name, initialChildren: children);
+
+  static const String name = 'CustomerDashboardRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CustomerDashboardPage();
+    },
+  );
+}
+
+/// generated route for
+/// [FeedbackPagePublic]
+class FeedbackRoutePublic extends PageRouteInfo<FeedbackRoutePublicArgs> {
+  FeedbackRoutePublic({
+    Key? key,
+    String? clientCode,
+    void Function(int)? onNavigate,
+    List<PageRouteInfo>? children,
+  }) : super(
+         FeedbackRoutePublic.name,
+         args: FeedbackRoutePublicArgs(
+           key: key,
+           clientCode: clientCode,
+           onNavigate: onNavigate,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'FeedbackRoutePublic';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<FeedbackRoutePublicArgs>(
+        orElse: () => const FeedbackRoutePublicArgs(),
+      );
+      return FeedbackPagePublic(
+        key: args.key,
+        clientCode: args.clientCode,
+        onNavigate: args.onNavigate,
+      );
+    },
+  );
+}
+
+class FeedbackRoutePublicArgs {
+  const FeedbackRoutePublicArgs({this.key, this.clientCode, this.onNavigate});
+
+  final Key? key;
+
+  final String? clientCode;
+
+  final void Function(int)? onNavigate;
+
+  @override
+  String toString() {
+    return 'FeedbackRoutePublicArgs{key: $key, clientCode: $clientCode, onNavigate: $onNavigate}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FeedbackRoutePublicArgs) return false;
+    return key == other.key && clientCode == other.clientCode;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ clientCode.hashCode;
+}
+
+/// generated route for
 /// [HomePage]
 class HomeRoute extends PageRouteInfo<void> {
   const HomeRoute({List<PageRouteInfo>? children})
@@ -104,22 +180,6 @@ class HomeRoute extends PageRouteInfo<void> {
     },
   );
 }
-
-/// generated route for
-// /// [LoginPage]
-// class LoginRoute extends PageRouteInfo<void> {
-//   const LoginRoute({List<PageRouteInfo>? children})
-//     : super(LoginRoute.name, initialChildren: children);
-
-//   static const String name = 'LoginRoute';
-
-//   static PageInfo page = PageInfo(
-//     name,
-//     builder: (data) {
-//       return const LoginPage();
-//     },
-//   );
-// }
 
 /// generated route for
 /// [NavigationBarPage]
@@ -138,20 +198,89 @@ class NavigationBarRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-// /// [SignUpPage]
-// class SignUpRoute extends PageRouteInfo<void> {
-//   const SignUpRoute({List<PageRouteInfo>? children})
-//     : super(SignUpRoute.name, initialChildren: children);
+/// [SignInPage2]
+class SignInRoute2 extends PageRouteInfo<SignInRoute2Args> {
+  SignInRoute2({
+    Key? key,
+    String? clientCode,
+    String? imageUrl,
+    String? phoneNumber,
+    String? name,
+    List<PageRouteInfo>? children,
+  }) : super(
+         SignInRoute2.name,
+         args: SignInRoute2Args(
+           key: key,
+           clientCode: clientCode,
+           imageUrl: imageUrl,
+           phoneNumber: phoneNumber,
+           name: name,
+         ),
+         initialChildren: children,
+       );
 
-//   static const String name = 'SignUpRoute';
+  static const String name = 'SignInRoute2';
 
-//   static PageInfo page = PageInfo(
-//     name,
-//     builder: (data) {
-//       return const SignUpPage();
-//     },
-//   );
-// }
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<SignInRoute2Args>(
+        orElse: () => const SignInRoute2Args(),
+      );
+      return SignInPage2(
+        key: args.key,
+        clientCode: args.clientCode,
+        imageUrl: args.imageUrl,
+        phoneNumber: args.phoneNumber,
+        name: args.name,
+      );
+    },
+  );
+}
+
+class SignInRoute2Args {
+  const SignInRoute2Args({
+    this.key,
+    this.clientCode,
+    this.imageUrl,
+    this.phoneNumber,
+    this.name,
+  });
+
+  final Key? key;
+
+  final String? clientCode;
+
+  final String? imageUrl;
+
+  final String? phoneNumber;
+
+  final String? name;
+
+  @override
+  String toString() {
+    return 'SignInRoute2Args{key: $key, clientCode: $clientCode, imageUrl: $imageUrl, phoneNumber: $phoneNumber, name: $name}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SignInRoute2Args) return false;
+    return key == other.key &&
+        clientCode == other.clientCode &&
+        imageUrl == other.imageUrl &&
+        phoneNumber == other.phoneNumber &&
+        name == other.name;
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^
+      clientCode.hashCode ^
+      imageUrl.hashCode ^
+      phoneNumber.hashCode ^
+      name.hashCode;
+}
 
 /// generated route for
 /// [SplashScreen]
@@ -214,4 +343,53 @@ class TeamMemberDetailRouteArgs {
 
   @override
   int get hashCode => key.hashCode ^ teamMember.hashCode;
+}
+
+/// generated route for
+/// [WasteRequestScreen]
+class WasteRequestRoute extends PageRouteInfo<WasteRequestRouteArgs> {
+  WasteRequestRoute({
+    Key? key,
+    void Function(int)? onNavigate,
+    List<PageRouteInfo>? children,
+  }) : super(
+         WasteRequestRoute.name,
+         args: WasteRequestRouteArgs(key: key, onNavigate: onNavigate),
+         initialChildren: children,
+       );
+
+  static const String name = 'WasteRequestRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<WasteRequestRouteArgs>(
+        orElse: () => const WasteRequestRouteArgs(),
+      );
+      return WasteRequestScreen(key: args.key, onNavigate: args.onNavigate);
+    },
+  );
+}
+
+class WasteRequestRouteArgs {
+  const WasteRequestRouteArgs({this.key, this.onNavigate});
+
+  final Key? key;
+
+  final void Function(int)? onNavigate;
+
+  @override
+  String toString() {
+    return 'WasteRequestRouteArgs{key: $key, onNavigate: $onNavigate}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WasteRequestRouteArgs) return false;
+    return key == other.key;
+  }
+
+  @override
+  int get hashCode => key.hashCode;
 }

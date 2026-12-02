@@ -1,12 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:mero_din_app/core/theme/colors.dart';
 import 'package:mero_din_app/features/feedback/domain/entities/save_feedback_entity.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/events/feedback_event.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/state/feedback_state.dart';
 
+@RoutePage()
 class FeedbackPagePublic extends StatefulWidget {
   const FeedbackPagePublic({super.key, this.clientCode, this.onNavigate});
 
