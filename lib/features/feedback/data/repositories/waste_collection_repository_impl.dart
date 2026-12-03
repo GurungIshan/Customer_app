@@ -5,11 +5,11 @@ import '../../domain/entities/waste_collection_entity.dart';
 import '../../domain/entities/waste_collection_request_entity.dart';
 import '../models/waste_collection_request_model.dart';
 
-class WasteCollectionRepositoryImpl
-    implements WasteCollectionRepository {
-  final WasteCollectionRemoteDataSource remoteDataSource;
+class WasteCollectionPublicRepositoryImpl
+    implements WasteCollectionPublicRepository {
+  final WasteCollectionPublicRemoteDataSource remoteDataSource;
 
-  WasteCollectionRepositoryImpl({
+  WasteCollectionPublicRepositoryImpl({
     required this.remoteDataSource,
   });
 

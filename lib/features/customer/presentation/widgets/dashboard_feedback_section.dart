@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../domain/entities/customer_feedback_entity.dart';
 
 class DashboardFeedbackSection extends StatelessWidget {

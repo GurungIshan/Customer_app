@@ -4,6 +4,7 @@ import 'package:mero_din_app/features/auth/presentation/pages/customer_login_pag
 import 'package:mero_din_app/features/currentTeamInfo/domain/entities/current_team_info_entity.dart';
 import 'package:mero_din_app/features/currentTeamInfo/presentation/pages/team_member_detail.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
+import 'package:mero_din_app/features/customer/presentation/pages/waste_collection_request_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
 import 'package:mero_din_app/features/home_screen/Presentation/pages/home_page.dart';
@@ -29,6 +30,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/customer-dashboard', page: CustomerDashboardRoute.page),
     AutoRoute(path: '/customer-login', page: SignInRoute2.page),
     AutoRoute(page: FeedbackRoutePublic.page),
-    AutoRoute(page: WasteRequestRoute.page),
+    AutoRoute(page: WasteRequestPublicRoute.page),
+    AutoRoute(
+      path: '/waste-collection-request',
+      page: WasteCollectionRequestRoute.page,
+    ),
   ];
 }

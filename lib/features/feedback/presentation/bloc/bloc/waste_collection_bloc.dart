@@ -5,13 +5,13 @@ import 'package:mero_din_app/features/feedback/domain/usecases/save_waste_collec
 import 'package:mero_din_app/features/feedback/presentation/bloc/events/waste_collection_event.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/state/waste_collection_state.dart';
 
-class WasteCollectionBloc
+class WasteCollectionPublicBloc
     extends Bloc<WasteCollectionEvent, WasteCollectionState> {
   final SaveWasteCollectionUseCase saveWasteCollection;
   final FilterWasteCollectionUseCase filterWasteCollection;
-  final WasteCollectionRepository repository;
+  final WasteCollectionPublicRepository repository;
 
-  WasteCollectionBloc({
+  WasteCollectionPublicBloc({
     required this.saveWasteCollection,
     required this.filterWasteCollection,
     required this.repository,

@@ -346,19 +346,69 @@ class TeamMemberDetailRouteArgs {
 }
 
 /// generated route for
+/// [WasteCollectionRequestPage]
+class WasteCollectionRequestRoute
+    extends PageRouteInfo<WasteCollectionRequestRouteArgs> {
+  WasteCollectionRequestRoute({
+    Key? key,
+    String cardNo = '',
+    List<PageRouteInfo>? children,
+  }) : super(
+         WasteCollectionRequestRoute.name,
+         args: WasteCollectionRequestRouteArgs(key: key, cardNo: cardNo),
+         initialChildren: children,
+       );
+
+  static const String name = 'WasteCollectionRequestRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<WasteCollectionRequestRouteArgs>(
+        orElse: () => const WasteCollectionRequestRouteArgs(),
+      );
+      return WasteCollectionRequestPage(key: args.key, cardNo: args.cardNo);
+    },
+  );
+}
+
+class WasteCollectionRequestRouteArgs {
+  const WasteCollectionRequestRouteArgs({this.key, this.cardNo = ''});
+
+  final Key? key;
+
+  final String cardNo;
+
+  @override
+  String toString() {
+    return 'WasteCollectionRequestRouteArgs{key: $key, cardNo: $cardNo}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WasteCollectionRequestRouteArgs) return false;
+    return key == other.key && cardNo == other.cardNo;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ cardNo.hashCode;
+}
+
+/// generated route for
 /// [WasteRequestScreen]
-class WasteRequestRoute extends PageRouteInfo<WasteRequestRouteArgs> {
-  WasteRequestRoute({
+class WasteRequestPublicRoute extends PageRouteInfo<WasteRequestRouteArgs> {
+  WasteRequestPublicRoute({
     Key? key,
     void Function(int)? onNavigate,
     List<PageRouteInfo>? children,
   }) : super(
-         WasteRequestRoute.name,
+         WasteRequestPublicRoute.name,
          args: WasteRequestRouteArgs(key: key, onNavigate: onNavigate),
          initialChildren: children,
        );
 
-  static const String name = 'WasteRequestRoute';
+  static const String name = 'WasteRequestPublicRoute';
 
   static PageInfo page = PageInfo(
     name,

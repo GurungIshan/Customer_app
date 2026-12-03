@@ -157,7 +157,7 @@ class _WasteRequestScreenState extends State<WasteRequestScreen> {
       ward: int.tryParse(selectedWard ?? "0") ?? 0,
     );
 
-    context.read<WasteCollectionBloc>().add(
+    context.read<WasteCollectionPublicBloc>().add(
       SaveWasteCollectionEvent(request: request, isCustomer: false),
     );
   }
@@ -284,7 +284,7 @@ class _WasteRequestScreenState extends State<WasteRequestScreen> {
       ),
 
       body: SafeArea(
-        child: BlocConsumer<WasteCollectionBloc, WasteCollectionState>(
+        child: BlocConsumer<WasteCollectionPublicBloc, WasteCollectionState>(
           listenWhen: (previous, current) {
             return previous.isSaving && !current.isSaving;
           },
@@ -329,7 +329,7 @@ class _WasteRequestScreenState extends State<WasteRequestScreen> {
 
                           _resetForm();
 
-                          context.read<WasteCollectionBloc>().add(
+                          context.read<WasteCollectionPublicBloc>().add(
                             ResetWasteCollectionEvent(),
                           );
                         },

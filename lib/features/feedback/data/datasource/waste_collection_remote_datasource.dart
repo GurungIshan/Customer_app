@@ -8,7 +8,7 @@ import '../models/waste_collection_response_model.dart';
 import '../models/filter_waste_collection_response_model.dart'
     hide WasteCollectionResponseModel;
 
-abstract class WasteCollectionRemoteDataSource {
+abstract class WasteCollectionPublicRemoteDataSource {
   Future<WasteCollectionResponseModel> saveWasteCollection(
     WasteCollectionRequestModel request,
   );
@@ -22,11 +22,11 @@ abstract class WasteCollectionRemoteDataSource {
   );
 }
 
-class WasteCollectionRemoteDataSourceImpl
-    implements WasteCollectionRemoteDataSource {
+class WasteCollectionPublicRemoteDataSourceImpl
+    implements WasteCollectionPublicRemoteDataSource {
   final Dio dio;
 
-  WasteCollectionRemoteDataSourceImpl({required this.dio});
+  WasteCollectionPublicRemoteDataSourceImpl({required this.dio});
 
   Future<WasteCollectionResponseModel> _saveRequest(
     String endpoint,

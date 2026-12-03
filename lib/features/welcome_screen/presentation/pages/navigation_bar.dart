@@ -65,7 +65,7 @@ class _NavigationBarPageState extends State<NavigationBarPage> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => sl<FeedbackBloc>()),
-        BlocProvider(create: (_) => sl<WasteCollectionBloc>()),
+        BlocProvider(create: (_) => sl<WasteCollectionPublicBloc>()),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,

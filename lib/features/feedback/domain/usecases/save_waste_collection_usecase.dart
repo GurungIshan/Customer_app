@@ -2,7 +2,7 @@ import 'package:mero_din_app/features/feedback/domain/repo/waste_collection_repo
 import '../entities/waste_collection_request_entity.dart';
 
 class SaveWasteCollectionUseCase {
-  final WasteCollectionRepository repository;
+  final WasteCollectionPublicRepository repository;
 
   SaveWasteCollectionUseCase(this.repository);
 

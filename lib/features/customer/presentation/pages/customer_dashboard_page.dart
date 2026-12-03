@@ -56,7 +56,16 @@ class _CustomerDashboardView extends StatelessWidget {
     }
   }
 
-  void _navigate(BuildContext context, int index) {}
+  void _navigate(BuildContext context, int index, String cardNo) {
+    switch (index) {
+      case 4:
+        context.router.push(WasteCollectionRequestRoute(cardNo: cardNo));
+        break;
+
+      default:
+        break;
+    }
+  }
 
   void _logout(BuildContext context) {
     showDialog<void>(
@@ -107,7 +116,8 @@ class _CustomerDashboardView extends StatelessWidget {
               companyPhone: data.company.phoneNo ?? '',
               customerName: data.customer.fullName,
               cardNo: data.customer.cardNo,
-              onNavigate: (index) => _navigate(context, index),
+              onNavigate: (index) =>
+                  _navigate(context, index, data.customer.cardNo),
               onLogout: () => _logout(context),
             );
           }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-
 import '../../domain/entities/notice_entity.dart';
 
 class DashboardNoticeSection extends StatelessWidget {
@@ -95,51 +94,62 @@ class _NoticeCard extends StatelessWidget {
     return SizedBox(
       width: width,
       child: Material(
-        color: scheme.primaryContainer.withOpacity(0.45),
+        color: scheme.primary.withOpacity(0.08),
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: scheme.primary.withOpacity(0.4)),
+            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  title,
+                  title.isEmpty ? 'Notice' : title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: text.titleMedium?.copyWith(
+                    color: scheme.primary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+
                 const SizedBox(height: 4),
+
                 Expanded(
-                  child: Text(
-                    preview,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                  child: ClipRect(
+                    child: Text(
+                      preview,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(
+                        fontSize: 14,
+                        color: scheme.onSurface,
+                        height: 1.5,
+                      ),
                     ),
                   ),
                 ),
+
+                const SizedBox(height: 8),
+
                 Align(
-                  alignment: Alignment.bottomRight,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Read more',
-                        style: text.labelLarge?.copyWith(
-                          color: scheme.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        size: 18,
+                  alignment: Alignment.centerRight,
+                  child: GestureDetector(
+                    onTap: onTap,
+                    child: Text(
+                      'Read more',
+                      style: text.labelLarge?.copyWith(
                         color: scheme.primary,
+                        decoration: TextDecoration.underline,
+                        fontSize: 16,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],

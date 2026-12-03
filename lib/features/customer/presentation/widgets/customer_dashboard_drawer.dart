@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CustomerDashboardDrawer extends StatelessWidget {
+class CustomerDashboardDrawer extends StatefulWidget {
   final String companyName;
   final String companyAddress;
   final String companyPhone;
@@ -8,6 +8,9 @@ class CustomerDashboardDrawer extends StatelessWidget {
   final String cardNo;
   final ValueChanged<int> onNavigate;
   final VoidCallback onLogout;
+
+  /// Index of the currently active page (used to highlight the menu item).
+  final int selectedIndex;
 
   const CustomerDashboardDrawer({
     super.key,
@@ -18,68 +21,366 @@ class CustomerDashboardDrawer extends StatelessWidget {
     required this.cardNo,
     required this.onNavigate,
     required this.onLogout,
+    this.selectedIndex = 0,
   });
+
+  @override
+  State<CustomerDashboardDrawer> createState() =>
+      _CustomerDashboardDrawerState();
+}
+
+class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
+  static const Color _primary = Color(0xFF2E7D32);
+  static const Color _primaryDark = Color(0xFF1B5E20);
+  static const Color _primaryLight = Color(0xFFE8F5E9);
+
+  // Each item gets its own unique index so navigation is unambiguous.
+  static const List<_DrawerItem> _items = [
+    _DrawerItem(Icons.dashboard_outlined, Icons.dashboard, 'ड्यासबोर्ड', 0),
+    _DrawerItem(
+      Icons.receipt_long_outlined,
+      Icons.receipt_long,
+      'भुक्तानीको जानकारी',
+      1,
+    ),
+    _DrawerItem(
+      Icons.account_balance_wallet_outlined,
+      Icons.account_balance_wallet,
+      'अनलाइन भुक्तानी',
+      2,
+    ),
+    _DrawerItem(
+      Icons.local_shipping_outlined,
+      Icons.local_shipping,
+      'फोहोर उठाउने गाडीहरु',
+      3,
+    ),
+    _DrawerItem(
+      Icons.recycling_outlined,
+      Icons.recycling,
+      'फोहोर संकलन अनुरोध',
+      4,
+    ),
+    _DrawerItem(
+      Icons.feedback_outlined,
+      Icons.feedback,
+      'प्रतिक्रिया / गुनासो',
+      5,
+    ),
+  ];
+
+  void _navigate(int index) {
+    Navigator.pop(context);
+    widget.onNavigate(index);
+  }
+
+  Future<void> _confirmLogout() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        icon: const Icon(Icons.logout, color: Colors.red, size: 32),
+        title: const Text('लगआउट गर्नुहुन्छ?'),
+        content: const Text('के तपाईं साँच्चै लगआउट गर्न चाहनुहुन्छ?'),
+        actionsAlignment: MainAxisAlignment.spaceEvenly,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('रद्द गर्नुहोस्'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('लगआउट'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      if (!mounted) return;
+      Navigator.pop(context); // close drawer
+      widget.onLogout();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topRight: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+      ),
       child: Column(
         children: [
-          UserAccountsDrawerHeader(
-            decoration: const BoxDecoration(
-              color: Color(0xFF2E7D32),
+          _buildHeader(context),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              children: [for (final item in _items) _buildMenuItem(item)],
             ),
-            accountName: Text(companyName),
-            accountEmail: Text(companyAddress),
-            currentAccountPicture: const CircleAvatar(
-              child: Icon(Icons.business, size: 35),
+          ),
+          const Divider(height: 1),
+          _buildLogoutTile(),
+        ],
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Header
+  // ---------------------------------------------------------------------------
+  Widget _buildHeader(BuildContext context) {
+    final topPadding = MediaQuery.of(context).padding.top;
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(20, topPadding + 20, 20, 20),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [_primary, _primaryDark],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.only(topRight: Radius.circular(24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Avatar + customer name
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Colors.white,
+                child: Text(
+                  _initials(widget.customerName),
+                  style: const TextStyle(
+                    color: _primary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.customerName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.credit_card,
+                            size: 14,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            'कार्ड नं: ${widget.cardNo}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+
+          // Company info card
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(12),
             ),
-            otherAccountsPictures: const [],
-          ),
-          ListTile(
-            leading: const Icon(Icons.dashboard),
-            title: const Text('Dashboard'),
-            onTap: () {
-              Navigator.pop(context);
-              onNavigate(0);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.delete_outline),
-            title: const Text('Waste Collection Request'),
-            onTap: () {
-              Navigator.pop(context);
-              onNavigate(1);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.feedback_outlined),
-            title: const Text('Feedback / Complaint'),
-            onTap: () {
-              Navigator.pop(context);
-              onNavigate(2);
-            },
-          ),
-          const Spacer(),
-          ListTile(
-            leading: const Icon(Icons.person_outline),
-            title: Text(customerName),
-            subtitle: Text(cardNo),
-          ),
-          ListTile(
-            leading: const Icon(Icons.phone),
-            title: Text(companyPhone),
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text(
-              'Logout',
-              style: TextStyle(color: Colors.red),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.business, size: 16, color: Colors.white),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        widget.companyName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                _infoRow(Icons.location_on_outlined, widget.companyAddress),
+                const SizedBox(height: 4),
+                _infoRow(Icons.phone_outlined, widget.companyPhone),
+              ],
             ),
-            onTap: onLogout,
           ),
         ],
       ),
     );
   }
+
+  Widget _infoRow(IconData icon, String text) {
+    return Row(
+      children: [
+        Icon(icon, size: 14, color: Colors.white70),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white70, fontSize: 12),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Menu item
+  // ---------------------------------------------------------------------------
+  Widget _buildMenuItem(_DrawerItem item) {
+    final isSelected = widget.selectedIndex == item.index;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Material(
+        color: isSelected ? _primaryLight : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => _navigate(item.index),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+            child: Row(
+              children: [
+                Icon(
+                  isSelected ? item.selectedIcon : item.icon,
+                  color: isSelected ? _primary : Colors.grey.shade700,
+                  size: 24,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    item.title,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w500,
+                      color: isSelected ? _primaryDark : Colors.black87,
+                    ),
+                  ),
+                ),
+                if (isSelected)
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(
+                      color: _primary,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Logout
+  // ---------------------------------------------------------------------------
+  Widget _buildLogoutTile() {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Material(
+          color: Colors.red.withOpacity(0.08),
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: _confirmLogout,
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              child: Row(
+                children: [
+                  Icon(Icons.logout, color: Colors.red),
+                  SizedBox(width: 16),
+                  Text(
+                    'लगआउट',
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _initials(String name) {
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
+    if (parts.isEmpty) return '?';
+    if (parts.length == 1) return parts.first.characters.first.toUpperCase();
+    return (parts.first.characters.first + parts.last.characters.first)
+        .toUpperCase();
+  }
+}
+
+class _DrawerItem {
+  final IconData icon;
+  final IconData selectedIcon;
+  final String title;
+  final int index;
+
+  const _DrawerItem(this.icon, this.selectedIcon, this.title, this.index);
 }

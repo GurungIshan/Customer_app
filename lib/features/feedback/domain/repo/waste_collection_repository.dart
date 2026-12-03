@@ -1,7 +1,7 @@
 import '../entities/waste_collection_request_entity.dart';
 import '../entities/waste_collection_entity.dart';
 
-abstract class WasteCollectionRepository {
+abstract class WasteCollectionPublicRepository {
   Future<String> saveWasteCollection(
     WasteCollectionRequestEntity request,
   );
