@@ -56,41 +56,6 @@ class _CustomerDashboardView extends StatelessWidget {
     }
   }
 
-  void _navigate(BuildContext context, int index, String cardNo) {
-    switch (index) {
-      case 4:
-        context.router.push(WasteCollectionRequestRoute(cardNo: cardNo));
-        break;
-
-      default:
-        break;
-    }
-  }
-
-  void _logout(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.logout_rounded),
-        title: const Text('Log out?'),
-        content: const Text('You will need to sign in again to continue.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              context.router.replaceAll([SignInRoute2()]);
-            },
-            child: const Text('Log out'),
-          ),
-        ],
-      ),
-    );
-  }
-
   // ------------------------------------------------------------------ build
 
   @override
@@ -116,9 +81,7 @@ class _CustomerDashboardView extends StatelessWidget {
               companyPhone: data.company.phoneNo ?? '',
               customerName: data.customer.fullName,
               cardNo: data.customer.cardNo,
-              onNavigate: (index) =>
-                  _navigate(context, index, data.customer.cardNo),
-              onLogout: () => _logout(context),
+              selectedIndex: 0,
             );
           }
           return const Drawer(

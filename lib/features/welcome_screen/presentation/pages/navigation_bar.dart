@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:mero_din_app/core/constants/strings.dart';
-
 import 'package:mero_din_app/features/auth/presentation/pages/customer_login_page.dart';
-
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
-
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/activity_page.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/clean_kathmandu_screen.dart';
-
 import 'package:mero_din_app/injection_container.dart';
 
 @RoutePage()
@@ -52,7 +47,7 @@ class _NavigationBarPageState extends State<NavigationBarPage> {
 
       FeedbackPagePublic(onNavigate: _onNavigate), // 3 Feedback
 
-      WasteRequestScreen(onNavigate: _onNavigate), // 4 Waste Request
+      WasteRequestScreenPublic(onNavigate: _onNavigate), // 4 Waste Request
 
       SignInPage2(
         clientCode: AppString.clientCode,

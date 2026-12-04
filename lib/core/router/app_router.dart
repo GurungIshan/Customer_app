@@ -30,7 +30,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/customer-dashboard', page: CustomerDashboardRoute.page),
     AutoRoute(path: '/customer-login', page: SignInRoute2.page),
     AutoRoute(page: FeedbackRoutePublic.page),
-    AutoRoute(page: WasteRequestPublicRoute.page),
+    AutoRoute(page: WasteRequestRoutePublic.page),
     AutoRoute(
       path: '/waste-collection-request',
       page: WasteCollectionRequestRoute.page,

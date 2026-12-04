@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_event.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_state.dart';
+import 'package:mero_din_app/features/customer/presentation/widgets/customer_dashboard_drawer.dart';
 import 'package:mero_din_app/features/customer/presentation/widgets/waste_collection/waste_collection_form.dart';
 import 'package:mero_din_app/features/customer/presentation/widgets/waste_collection/waste_collection_submit_dialog.dart';
 import 'package:mero_din_app/injection_container.dart';
@@ -13,25 +14,31 @@ import '../../domain/entities/waste_collection_entity.dart';
 @RoutePage()
 class WasteCollectionRequestPage extends StatelessWidget {
   final String cardNo;
+  final String companyName;
+  final String companyAddress;
+  final String companyPhone;
+  final String customerName;
+  final int selectedIndex;
 
   const WasteCollectionRequestPage({
     super.key,
     this.cardNo = '',
+    this.companyName = '',
+    this.companyAddress = '',
+    this.companyPhone = '',
+    this.customerName = '',
+    this.selectedIndex = 3,
   });
 
-  Future<List<double>?> _getCurrentLocation(
-    BuildContext context,
-  ) async {
+  Future<List<double>?> _getCurrentLocation(BuildContext context) async {
     try {
-      bool serviceEnabled =
-          await Geolocator.isLocationServiceEnabled();
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
       if (!serviceEnabled) {
         throw Exception('Please enable location services');
       }
 
-      LocationPermission permission =
-          await Geolocator.checkPermission();
+      LocationPermission permission = await Geolocator.checkPermission();
 
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
@@ -54,20 +61,13 @@ class WasteCollectionRequestPage extends StatelessWidget {
         ),
       );
 
-      return [
-        position.latitude,
-        position.longitude,
-      ];
+      return [position.latitude, position.longitude];
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(e.toString()),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text(e.toString()), backgroundColor: Colors.red),
         );
       }
-
       return null;
     }
   }
@@ -78,6 +78,11 @@ class WasteCollectionRequestPage extends StatelessWidget {
       create: (_) => sl<WasteCollectionBloc>(),
       child: _WasteCollectionRequestView(
         cardNo: cardNo,
+        companyName: companyName,
+        companyAddress: companyAddress,
+        companyPhone: companyPhone,
+        customerName: customerName,
+        selectedIndex: selectedIndex,
         getCurrentLocation: _getCurrentLocation,
       ),
     );
@@ -86,12 +91,21 @@ class WasteCollectionRequestPage extends StatelessWidget {
 
 class _WasteCollectionRequestView extends StatefulWidget {
   final String cardNo;
+  final String companyName;
+  final String companyAddress;
+  final String companyPhone;
+  final String customerName;
+  final int selectedIndex;
 
-  final Future<List<double>?> Function(BuildContext context)
-      getCurrentLocation;
+  final Future<List<double>?> Function(BuildContext context) getCurrentLocation;
 
   const _WasteCollectionRequestView({
     required this.cardNo,
+    required this.companyName,
+    required this.companyAddress,
+    required this.companyPhone,
+    required this.customerName,
+    required this.selectedIndex,
     required this.getCurrentLocation,
   });
 
@@ -108,6 +122,14 @@ class _WasteCollectionRequestViewState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: CustomerDashboardDrawer(
+        companyName: widget.companyName,
+        companyAddress: widget.companyAddress,
+        companyPhone: widget.companyPhone,
+        customerName: widget.customerName,
+        cardNo: widget.cardNo,
+        selectedIndex: widget.selectedIndex,
+      ),
       appBar: AppBar(
         title: const Text(
           'फोहोर सङ्कलन अनुरोध',
@@ -130,14 +152,14 @@ class _WasteCollectionRequestViewState
               );
             }
 
-            if (state.saveResult != null &&
-                state.saveResult!.success) {
+            if (state.saveResult != null && state.saveResult!.success) {
               formKey.currentState?.clearFields();
 
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(state.successMessage ??
-                      'Request submitted successfully'),
+                  content: Text(
+                    state.successMessage ?? 'Request submitted successfully',
+                  ),
                   backgroundColor: Colors.green,
                 ),
               );
@@ -155,34 +177,35 @@ class _WasteCollectionRequestViewState
                 key: formKey,
                 isLoading: state.isLoading,
                 onLocate: () => widget.getCurrentLocation(context),
-                onSubmit: ({
-                  required name,
-                  required email,
-                  required phone,
-                  required date,
-                  required statement,
-                  required ward,
-                  required cluster,
-                  required latitude,
-                  required longitude,
-                }) {
-                  final request = WasteCollectionEntity(
-                    cardNo: widget.cardNo,
-                    fullName: name,
-                    contactNo: phone,
-                    email: email,
-                    collectionDate: date,
-                    statement: statement,
-                    latitude: latitude,
-                    longitude: longitude,
-                    cluster: cluster,
-                    ward: ward,
-                  );
+                onSubmit:
+                    ({
+                      required name,
+                      required email,
+                      required phone,
+                      required date,
+                      required statement,
+                      required ward,
+                      required cluster,
+                      required latitude,
+                      required longitude,
+                    }) {
+                      final request = WasteCollectionEntity(
+                        cardNo: widget.cardNo,
+                        fullName: name,
+                        contactNo: phone,
+                        email: email,
+                        collectionDate: date,
+                        statement: statement,
+                        latitude: latitude,
+                        longitude: longitude,
+                        cluster: cluster,
+                        ward: ward,
+                      );
 
-                  context.read<WasteCollectionBloc>().add(
+                      context.read<WasteCollectionBloc>().add(
                         SaveWasteCollectionEvent(request),
                       );
-                },
+                    },
               ),
             );
           },

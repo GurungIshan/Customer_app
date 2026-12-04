@@ -352,10 +352,23 @@ class WasteCollectionRequestRoute
   WasteCollectionRequestRoute({
     Key? key,
     String cardNo = '',
+    String companyName = '',
+    String companyAddress = '',
+    String companyPhone = '',
+    String customerName = '',
+    int selectedIndex = 4,
     List<PageRouteInfo>? children,
   }) : super(
          WasteCollectionRequestRoute.name,
-         args: WasteCollectionRequestRouteArgs(key: key, cardNo: cardNo),
+         args: WasteCollectionRequestRouteArgs(
+           key: key,
+           cardNo: cardNo,
+           companyName: companyName,
+           companyAddress: companyAddress,
+           companyPhone: companyPhone,
+           customerName: customerName,
+           selectedIndex: selectedIndex,
+         ),
          initialChildren: children,
        );
 
@@ -367,62 +380,105 @@ class WasteCollectionRequestRoute
       final args = data.argsAs<WasteCollectionRequestRouteArgs>(
         orElse: () => const WasteCollectionRequestRouteArgs(),
       );
-      return WasteCollectionRequestPage(key: args.key, cardNo: args.cardNo);
+      return WasteCollectionRequestPage(
+        key: args.key,
+        cardNo: args.cardNo,
+        companyName: args.companyName,
+        companyAddress: args.companyAddress,
+        companyPhone: args.companyPhone,
+        customerName: args.customerName,
+        selectedIndex: args.selectedIndex,
+      );
     },
   );
 }
 
 class WasteCollectionRequestRouteArgs {
-  const WasteCollectionRequestRouteArgs({this.key, this.cardNo = ''});
+  const WasteCollectionRequestRouteArgs({
+    this.key,
+    this.cardNo = '',
+    this.companyName = '',
+    this.companyAddress = '',
+    this.companyPhone = '',
+    this.customerName = '',
+    this.selectedIndex = 4,
+  });
 
   final Key? key;
 
   final String cardNo;
 
+  final String companyName;
+
+  final String companyAddress;
+
+  final String companyPhone;
+
+  final String customerName;
+
+  final int selectedIndex;
+
   @override
   String toString() {
-    return 'WasteCollectionRequestRouteArgs{key: $key, cardNo: $cardNo}';
+    return 'WasteCollectionRequestRouteArgs{key: $key, cardNo: $cardNo, companyName: $companyName, companyAddress: $companyAddress, companyPhone: $companyPhone, customerName: $customerName, selectedIndex: $selectedIndex}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! WasteCollectionRequestRouteArgs) return false;
-    return key == other.key && cardNo == other.cardNo;
+    return key == other.key &&
+        cardNo == other.cardNo &&
+        companyName == other.companyName &&
+        companyAddress == other.companyAddress &&
+        companyPhone == other.companyPhone &&
+        customerName == other.customerName &&
+        selectedIndex == other.selectedIndex;
   }
 
   @override
-  int get hashCode => key.hashCode ^ cardNo.hashCode;
+  int get hashCode =>
+      key.hashCode ^
+      cardNo.hashCode ^
+      companyName.hashCode ^
+      companyAddress.hashCode ^
+      companyPhone.hashCode ^
+      customerName.hashCode ^
+      selectedIndex.hashCode;
 }
 
 /// generated route for
-/// [WasteRequestScreen]
-class WasteRequestPublicRoute extends PageRouteInfo<WasteRequestRouteArgs> {
-  WasteRequestPublicRoute({
+/// [WasteRequestScreenPublic]
+class WasteRequestRoutePublic
+    extends PageRouteInfo<WasteRequestRoutePublicArgs> {
+  WasteRequestRoutePublic({
     Key? key,
     void Function(int)? onNavigate,
     List<PageRouteInfo>? children,
   }) : super(
-         WasteRequestPublicRoute.name,
-         args: WasteRequestRouteArgs(key: key, onNavigate: onNavigate),
+         WasteRequestRoutePublic.name,
+         args: WasteRequestRoutePublicArgs(key: key, onNavigate: onNavigate),
          initialChildren: children,
        );
 
-  static const String name = 'WasteRequestPublicRoute';
+  static const String name = 'WasteRequestRoutePublic';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<WasteRequestRouteArgs>(
-        orElse: () => const WasteRequestRouteArgs(),
+      final args = data.argsAs<WasteRequestRoutePublicArgs>(
+        orElse: () => const WasteRequestRoutePublicArgs(),
       );
-      return WasteRequestScreen(key: args.key, onNavigate: args.onNavigate);
+      return WasteRequestScreenPublic(
+        key: args.key,
+        onNavigate: args.onNavigate,
+      );
     },
   );
 }
 
-class WasteRequestRouteArgs {
-  const WasteRequestRouteArgs({this.key, this.onNavigate});
+class WasteRequestRoutePublicArgs {
+  const WasteRequestRoutePublicArgs({this.key, this.onNavigate});
 
   final Key? key;
 
@@ -430,13 +486,13 @@ class WasteRequestRouteArgs {
 
   @override
   String toString() {
-    return 'WasteRequestRouteArgs{key: $key, onNavigate: $onNavigate}';
+    return 'WasteRequestRoutePublicArgs{key: $key, onNavigate: $onNavigate}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! WasteRequestRouteArgs) return false;
+    if (other is! WasteRequestRoutePublicArgs) return false;
     return key == other.key;
   }
 

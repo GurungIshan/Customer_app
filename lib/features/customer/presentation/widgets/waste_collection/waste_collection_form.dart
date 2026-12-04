@@ -123,6 +123,9 @@ class WasteCollectionFormState extends State<WasteCollectionForm> {
     selectedDateTime = NepaliDateTime.now();
     dateController.text = selectedDateTime.format('yyyy/MM/dd');
 
+    // Reset validation state so no red errors show after clearing.
+    _formKey.currentState?.reset();
+
     if (mounted) setState(() {});
   }
 
@@ -171,36 +174,98 @@ class WasteCollectionFormState extends State<WasteCollectionForm> {
     super.dispose();
   }
 
+  // ---------------------------------------------------------------------------
+  // UI
+  // ---------------------------------------------------------------------------
+
+  static const double _fieldGap = 16;
+
+  /// One shared look for every field.
+  InputDecoration _decoration({
+    required String label,
+    Widget? suffixIcon,
+    bool alignLabelWithHint = false,
+  }) {
+    final primary = Theme.of(context).colorScheme.primary;
+    final error = Theme.of(context).colorScheme.error;
+
+    OutlineInputBorder border(Color color, [double width = 1]) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
+    return InputDecoration(
+      labelText: label,
+      alignLabelWithHint: alignLabelWithHint,
+      suffixIcon: suffixIcon,
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      border: border(Colors.grey.shade300),
+      enabledBorder: border(Colors.grey.shade300),
+      disabledBorder: border(Colors.grey.shade200),
+      focusedBorder: border(primary, 1.8),
+      errorBorder: border(error),
+      focusedErrorBorder: border(error, 1.8),
+      errorMaxLines: 2,
+      errorStyle: const TextStyle(fontSize: 12, height: 1.2),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+
     return Form(
       key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'अनुरोध विवरण',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            // Heading
+            Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: primary,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Text(
+                    'अनुरोध विवरण',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               'फोहोर सङ्कलनका लागि आवश्यक जानकारी भर्नुहोस्',
               style: TextStyle(
                 color: Colors.black.withOpacity(0.6),
                 fontSize: 14,
+                height: 1.4,
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 24),
 
             // Ward
             DropdownButtonFormField<String>(
               value: selectedWard,
-              decoration: const InputDecoration(
-                labelText: 'वर्ड नम्बर',
-                border: OutlineInputBorder(),
-              ),
+              isExpanded: true,
+              borderRadius: BorderRadius.circular(12),
+              dropdownColor: Colors.white,
+              menuMaxHeight: 320,
+              icon: const Icon(Icons.keyboard_arrow_down_rounded),
+              decoration: _decoration(label: 'वर्ड नम्बर'),
               items: List.generate(
                 32,
                 (index) => DropdownMenuItem(
@@ -222,93 +287,120 @@ class WasteCollectionFormState extends State<WasteCollectionForm> {
                   value == null ? 'वर्ड नम्बर आवश्यक छ' : null,
             ),
 
-            const SizedBox(height: 22),
+            const SizedBox(height: _fieldGap),
 
             _buildTextField(
               label: 'नाम',
               controller: nameController,
               icon: Icons.person_add_outlined,
+              textInputAction: TextInputAction.next,
+              textCapitalization: TextCapitalization.words,
               validator: (value) =>
                   value == null || value.trim().isEmpty ? 'नाम आवश्यक छ' : null,
             ),
 
-            const SizedBox(height: 22),
+            const SizedBox(height: _fieldGap),
 
             _buildTextField(
               label: 'इमेल',
               controller: emailController,
               icon: Icons.email_outlined,
               keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
               validator: validateEmail,
             ),
 
-            const SizedBox(height: 22),
+            const SizedBox(height: _fieldGap),
 
             _buildTextField(
               label: 'फोन नम्बर',
               controller: phoneController,
               icon: Icons.phone_android,
               keyboardType: TextInputType.phone,
+              textInputAction: TextInputAction.next,
+              maxLength: 10,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: validatePhone,
             ),
 
-            const SizedBox(height: 22),
+            const SizedBox(height: _fieldGap),
 
             TextFormField(
               controller: dateController,
               readOnly: true,
               onTap: widget.isLoading ? null : selectDate,
-              decoration: const InputDecoration(
-                labelText: 'मिति',
-                border: OutlineInputBorder(),
-                suffixIcon: Icon(Icons.date_range_outlined),
+              decoration: _decoration(
+                label: 'मिति',
+                suffixIcon: const Icon(Icons.date_range_outlined, size: 20),
               ),
             ),
 
-            const SizedBox(height: 22),
+            const SizedBox(height: _fieldGap),
 
             _buildTextField(
               label: 'विवरण',
               controller: statementController,
               maxLines: 5,
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
+              alignLabelWithHint: true,
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'विवरण आवश्यक छ'
                   : null,
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 28),
 
             // Location and submit
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: widget.isLoading
-                        ? null
-                        : () {
-                            // GPS implementation is handled by the page.
-                          },
-                    icon: const Icon(Icons.location_on),
-                    label: const Text('स्थान पत्ता लगाउनुहोस्'),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: OutlinedButton.icon(
+                onPressed: widget.isLoading
+                    ? null
+                    : () {
+                        // GPS implementation is handled by the page.
+                      },
+                icon: const Icon(Icons.location_on, size: 20),
+                label: const Text('स्थान पत्ता लगाउनुहोस्'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: primary,
+                  side: BorderSide(color: primary.withOpacity(0.6)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: widget.isLoading ? null : submit,
-                    child: widget.isLoading
-                        ? const SizedBox(
-                            height: 18,
-                            width: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : const Text('सुरक्षित गर्नुहोस्'),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                onPressed: widget.isLoading ? null : submit,
+                style: ElevatedButton.styleFrom(
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-              ],
+                child: widget.isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text(
+                        'सुरक्षित गर्नुहोस्',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+              ),
             ),
           ],
         ),
@@ -321,19 +413,28 @@ class WasteCollectionFormState extends State<WasteCollectionForm> {
     required TextEditingController controller,
     IconData? icon,
     TextInputType keyboardType = TextInputType.text,
+    TextInputAction? textInputAction,
+    TextCapitalization textCapitalization = TextCapitalization.none,
     int maxLines = 1,
+    int? maxLength,
+    List<TextInputFormatter>? inputFormatters,
+    bool alignLabelWithHint = false,
     String? Function(String?)? validator,
   }) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      textCapitalization: textCapitalization,
       maxLines: maxLines,
+      maxLength: maxLength,
+      inputFormatters: inputFormatters,
       validator: validator,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        suffixIcon: icon == null ? null : Icon(icon, size: 18),
-      ),
+      decoration: _decoration(
+        label: label,
+        alignLabelWithHint: alignLabelWithHint,
+        suffixIcon: icon == null ? null : Icon(icon, size: 20),
+      ).copyWith(counterText: ''),
     );
   }
 }

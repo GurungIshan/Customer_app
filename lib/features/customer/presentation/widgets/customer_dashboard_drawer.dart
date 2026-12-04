@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:mero_din_app/core/router/app_router.dart';
 
 class CustomerDashboardDrawer extends StatefulWidget {
   final String companyName;
@@ -6,10 +8,6 @@ class CustomerDashboardDrawer extends StatefulWidget {
   final String companyPhone;
   final String customerName;
   final String cardNo;
-  final ValueChanged<int> onNavigate;
-  final VoidCallback onLogout;
-
-  /// Index of the currently active page (used to highlight the menu item).
   final int selectedIndex;
 
   const CustomerDashboardDrawer({
@@ -19,8 +17,6 @@ class CustomerDashboardDrawer extends StatefulWidget {
     required this.companyPhone,
     required this.customerName,
     required this.cardNo,
-    required this.onNavigate,
-    required this.onLogout,
     this.selectedIndex = 0,
   });
 
@@ -34,7 +30,6 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
   static const Color _primaryDark = Color(0xFF1B5E20);
   static const Color _primaryLight = Color(0xFFE8F5E9);
 
-  // Each item gets its own unique index so navigation is unambiguous.
   static const List<_DrawerItem> _items = [
     _DrawerItem(Icons.dashboard_outlined, Icons.dashboard, 'ड्यासबोर्ड', 0),
     _DrawerItem(
@@ -44,34 +39,72 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
       1,
     ),
     _DrawerItem(
-      Icons.account_balance_wallet_outlined,
-      Icons.account_balance_wallet,
-      'अनलाइन भुक्तानी',
-      2,
-    ),
-    _DrawerItem(
       Icons.local_shipping_outlined,
       Icons.local_shipping,
       'फोहोर उठाउने गाडीहरु',
-      3,
+      2,
     ),
     _DrawerItem(
       Icons.recycling_outlined,
       Icons.recycling,
       'फोहोर संकलन अनुरोध',
-      4,
+      3,
     ),
     _DrawerItem(
       Icons.feedback_outlined,
       Icons.feedback,
       'प्रतिक्रिया / गुनासो',
-      5,
+      4,
     ),
   ];
 
   void _navigate(int index) {
+    final router = context.router;
+
+    // Close the drawer first.
     Navigator.pop(context);
-    widget.onNavigate(index);
+
+    switch (index) {
+      case 0:
+        router.navigate(CustomerDashboardRoute());
+        break;
+
+      case 1:
+        // TODO: Add PaymentInformationRoute()
+        _showComingSoon('भुक्तानीको जानकारी');
+        break;
+
+      case 2:
+        // TODO: Add WasteCollectionVehicleRoute()
+        _showComingSoon('फोहोर उठाउने गाडीहरु');
+        break;
+
+      case 3:
+        router.push(
+          WasteCollectionRequestRoute(
+            cardNo: widget.cardNo,
+            companyName: widget.companyName,
+            companyAddress: widget.companyAddress,
+            companyPhone: widget.companyPhone,
+            customerName: widget.customerName,
+            selectedIndex: 3,
+          ),
+        );
+        break;
+
+      case 4:
+        _showComingSoon('प्रतिक्रिया / गुनासो');
+        break;
+    }
+  }
+
+  void _showComingSoon(String pageName) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$pageName - Coming soon'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   Future<void> _confirmLogout() async {
@@ -97,10 +130,8 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
       ),
     );
 
-    if (confirmed == true) {
-      if (!mounted) return;
-      Navigator.pop(context); // close drawer
-      widget.onLogout();
+    if (confirmed == true && mounted) {
+      context.router.replaceAll([SignInRoute2()]);
     }
   }
 
@@ -130,9 +161,6 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Header
-  // ---------------------------------------------------------------------------
   Widget _buildHeader(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
 
@@ -150,7 +178,6 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Avatar + customer name
           Row(
             children: [
               CircleAvatar(

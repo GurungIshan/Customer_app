@@ -11,16 +11,16 @@ import 'package:mero_din_app/features/feedback/presentation/widget/show_custom_s
 import 'package:nepali_date_picker/nepali_date_picker.dart';
 
 @RoutePage()
-class WasteRequestScreen extends StatefulWidget {
-  const WasteRequestScreen({super.key, this.onNavigate});
+class WasteRequestScreenPublic extends StatefulWidget {
+  const WasteRequestScreenPublic({super.key, this.onNavigate});
 
   final void Function(int index)? onNavigate;
 
   @override
-  State<WasteRequestScreen> createState() => _WasteRequestScreenState();
+  State<WasteRequestScreenPublic> createState() => _WasteRequestScreenState();
 }
 
-class _WasteRequestScreenState extends State<WasteRequestScreen> {
+class _WasteRequestScreenState extends State<WasteRequestScreenPublic> {
   // ---- UI constants (plain colors) ----
   static const Color _pageBg = Color(0xFFF5F6F8);
   static const Color _cardBorder = Color(0xFFE3E6EA);
