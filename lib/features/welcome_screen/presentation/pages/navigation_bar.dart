@@ -13,7 +13,8 @@ import 'package:mero_din_app/injection_container.dart';
 
 @RoutePage()
 class NavigationBarPage extends StatefulWidget {
-  const NavigationBarPage({super.key});
+  final int initialIndex;
+  const NavigationBarPage({super.key, this.initialIndex = 0});
 
   @override
   State<NavigationBarPage> createState() => _NavigationBarPageState();
@@ -21,6 +22,13 @@ class NavigationBarPage extends StatefulWidget {
 
 class _NavigationBarPageState extends State<NavigationBarPage> {
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _selectedIndex = widget.initialIndex.clamp(0, 5);
+  }
 
   // Navigation indexes:
   // 0 = Home

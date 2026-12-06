@@ -32,8 +32,8 @@ class DashboardCompanyCard extends StatelessWidget {
     final details = <_Detail>[
       if (_hasValue(company.address))
         _Detail(Icons.location_on_outlined, company.address!),
-      if (_hasValue(company.phoneNo))
-        _Detail(Icons.call_outlined, company.phoneNo!),
+      // if (_hasValue(company.phoneNo))
+      //   _Detail(Icons.call_outlined, company.phoneNo!),
       if (_hasValue(company.email))
         _Detail(Icons.mail_outline_rounded, company.email!),
     ];

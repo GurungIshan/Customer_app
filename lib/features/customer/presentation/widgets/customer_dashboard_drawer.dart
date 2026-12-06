@@ -9,6 +9,9 @@ class CustomerDashboardDrawer extends StatefulWidget {
   final String customerName;
   final String cardNo;
   final int selectedIndex;
+  final String? clientCode;
+  final String? imageUrl;
+  final String? loginPageName;
 
   const CustomerDashboardDrawer({
     super.key,
@@ -18,6 +21,9 @@ class CustomerDashboardDrawer extends StatefulWidget {
     required this.customerName,
     required this.cardNo,
     this.selectedIndex = 0,
+    this.clientCode,
+    this.imageUrl,
+    this.loginPageName,
   });
 
   @override
@@ -101,39 +107,51 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
   void _showComingSoon(String pageName) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$pageName - Coming soon'),
+        content: Text('$pageName - Not done yet'),
         duration: const Duration(seconds: 2),
       ),
     );
   }
 
   Future<void> _confirmLogout() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        icon: const Icon(Icons.logout, color: Colors.red, size: 32),
-        title: const Text('लगआउट गर्नुहुन्छ?'),
-        content: const Text('के तपाईं साँच्चै लगआउट गर्न चाहनुहुन्छ?'),
-        actionsAlignment: MainAxisAlignment.spaceEvenly,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('रद्द गर्नुहोस्'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('लगआउट'),
-          ),
-        ],
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
       ),
-    );
+      icon: const Icon(
+        Icons.logout,
+        color: Colors.red,
+        size: 32,
+      ),
+      title: const Text('लगआउट गर्नुहुन्छ?'),
+      content: const Text(
+        'के तपाईं साँच्चै लगआउट गर्न चाहनुहुन्छ?',
+      ),
+      actionsAlignment: MainAxisAlignment.spaceEvenly,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('रद्द गर्नुहोस्'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: Colors.red,
+          ),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: const Text('लगआउट'),
+        ),
+      ],
+    ),
+  );
 
-    if (confirmed == true && mounted) {
-      context.router.replaceAll([SignInRoute2()]);
-    }
+  if (confirmed == true && mounted) {
+    context.router.replaceAll([
+      NavigationBarRoute(initialIndex: 5),
+    ]);
   }
+}
 
   @override
   Widget build(BuildContext context) {

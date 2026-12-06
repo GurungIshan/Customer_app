@@ -106,6 +106,116 @@ class CustomerDashboardRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [CustomerFeedbackListPage]
+class CustomerFeedbackListRoute
+    extends PageRouteInfo<CustomerFeedbackListRouteArgs> {
+  CustomerFeedbackListRoute({
+    Key? key,
+    required List<CustomerFeedbackEntity> feedback,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CustomerFeedbackListRoute.name,
+         args: CustomerFeedbackListRouteArgs(key: key, feedback: feedback),
+         initialChildren: children,
+       );
+
+  static const String name = 'CustomerFeedbackListRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CustomerFeedbackListRouteArgs>();
+      return CustomerFeedbackListPage(key: args.key, feedback: args.feedback);
+    },
+  );
+}
+
+class CustomerFeedbackListRouteArgs {
+  const CustomerFeedbackListRouteArgs({this.key, required this.feedback});
+
+  final Key? key;
+
+  final List<CustomerFeedbackEntity> feedback;
+
+  @override
+  String toString() {
+    return 'CustomerFeedbackListRouteArgs{key: $key, feedback: $feedback}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CustomerFeedbackListRouteArgs) return false;
+    return key == other.key &&
+        const ListEquality<CustomerFeedbackEntity>().equals(
+          feedback,
+          other.feedback,
+        );
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^
+      const ListEquality<CustomerFeedbackEntity>().hash(feedback);
+}
+
+/// generated route for
+/// [CustomerWasteRequestListPage]
+class CustomerWasteRequestListRoute
+    extends PageRouteInfo<CustomerWasteRequestListRouteArgs> {
+  CustomerWasteRequestListRoute({
+    Key? key,
+    required List<WasteRequestEntity> requests,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CustomerWasteRequestListRoute.name,
+         args: CustomerWasteRequestListRouteArgs(key: key, requests: requests),
+         initialChildren: children,
+       );
+
+  static const String name = 'CustomerWasteRequestListRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CustomerWasteRequestListRouteArgs>();
+      return CustomerWasteRequestListPage(
+        key: args.key,
+        requests: args.requests,
+      );
+    },
+  );
+}
+
+class CustomerWasteRequestListRouteArgs {
+  const CustomerWasteRequestListRouteArgs({this.key, required this.requests});
+
+  final Key? key;
+
+  final List<WasteRequestEntity> requests;
+
+  @override
+  String toString() {
+    return 'CustomerWasteRequestListRouteArgs{key: $key, requests: $requests}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CustomerWasteRequestListRouteArgs) return false;
+    return key == other.key &&
+        const ListEquality<WasteRequestEntity>().equals(
+          requests,
+          other.requests,
+        );
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^ const ListEquality<WasteRequestEntity>().hash(requests);
+}
+
+/// generated route for
 /// [FeedbackPagePublic]
 class FeedbackRoutePublic extends PageRouteInfo<FeedbackRoutePublicArgs> {
   FeedbackRoutePublic({
@@ -183,18 +293,51 @@ class HomeRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [NavigationBarPage]
-class NavigationBarRoute extends PageRouteInfo<void> {
-  const NavigationBarRoute({List<PageRouteInfo>? children})
-    : super(NavigationBarRoute.name, initialChildren: children);
+class NavigationBarRoute extends PageRouteInfo<NavigationBarRouteArgs> {
+  NavigationBarRoute({
+    Key? key,
+    int initialIndex = 0,
+    List<PageRouteInfo>? children,
+  }) : super(
+         NavigationBarRoute.name,
+         args: NavigationBarRouteArgs(key: key, initialIndex: initialIndex),
+         initialChildren: children,
+       );
 
   static const String name = 'NavigationBarRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const NavigationBarPage();
+      final args = data.argsAs<NavigationBarRouteArgs>(
+        orElse: () => const NavigationBarRouteArgs(),
+      );
+      return NavigationBarPage(key: args.key, initialIndex: args.initialIndex);
     },
   );
+}
+
+class NavigationBarRouteArgs {
+  const NavigationBarRouteArgs({this.key, this.initialIndex = 0});
+
+  final Key? key;
+
+  final int initialIndex;
+
+  @override
+  String toString() {
+    return 'NavigationBarRouteArgs{key: $key, initialIndex: $initialIndex}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! NavigationBarRouteArgs) return false;
+    return key == other.key && initialIndex == other.initialIndex;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ initialIndex.hashCode;
 }
 
 /// generated route for
@@ -356,7 +499,7 @@ class WasteCollectionRequestRoute
     String companyAddress = '',
     String companyPhone = '',
     String customerName = '',
-    int selectedIndex = 4,
+    int selectedIndex = 3,
     List<PageRouteInfo>? children,
   }) : super(
          WasteCollectionRequestRoute.name,
@@ -401,7 +544,7 @@ class WasteCollectionRequestRouteArgs {
     this.companyAddress = '',
     this.companyPhone = '',
     this.customerName = '',
-    this.selectedIndex = 4,
+    this.selectedIndex = 3,
   });
 
   final Key? key;

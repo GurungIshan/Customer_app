@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
-
 import '../../domain/entities/waste_request_entity.dart';
 
 class DashboardWasteRequestSection extends StatelessWidget {
   final List<WasteRequestEntity> requests;
+  final VoidCallback onSeeAll;
 
-  const DashboardWasteRequestSection({super.key, required this.requests});
+  const DashboardWasteRequestSection({
+    super.key,
+    required this.requests,
+    required this.onSeeAll,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,24 +44,16 @@ class DashboardWasteRequestSection extends StatelessWidget {
                   ),
                 ),
               ),
-              if (items.isNotEmpty)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    '${items.length}',
-                    style: text.labelMedium?.copyWith(
-                      color: scheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+              TextButton.icon(
+                onPressed: onSeeAll,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  visualDensity: VisualDensity.compact,
                 ),
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.arrow_forward, size: 16),
+                label: const Text('सबै हेर्नुहोस्'),
+              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -101,7 +97,7 @@ class _RequestCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final date = item.createdDate ?? '';
+    final date = _dateOnly(item.createdDate);
 
     return Container(
       width: width,
@@ -178,4 +174,10 @@ class _RequestCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String _dateOnly(String? date) {
+  if (date == null || date.isEmpty) return '';
+
+  return date.split(RegExp(r'[T ]')).first;
 }

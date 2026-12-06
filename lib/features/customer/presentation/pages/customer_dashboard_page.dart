@@ -81,7 +81,6 @@ class _CustomerDashboardView extends StatelessWidget {
               companyPhone: data.company.phoneNo ?? '',
               customerName: data.customer.fullName,
               cardNo: data.customer.cardNo,
-              selectedIndex: 0,
             );
           }
           return const Drawer(
@@ -141,9 +140,39 @@ class _CustomerDashboardView extends StatelessWidget {
                         const SizedBox(height: 20),
                         DashboardWasteRequestSection(
                           requests: data.wasteRequests,
+                          onSeeAll: () {
+                            final customerRequests = data.wasteRequests
+                                .where(
+                                  (item) => item.cardNo == data.customer.cardNo,
+                                )
+                                .toList();
+
+                            context.router.push(
+                              CustomerWasteRequestListRoute(
+                                requests: customerRequests,
+                              ),
+                            );
+                          },
                         ),
+
                         const SizedBox(height: 20),
-                        DashboardFeedbackSection(feedback: data.feedback),
+
+                        DashboardFeedbackSection(
+                          feedback: data.feedback,
+                          onSeeAll: () {
+                            final customerFeedback = data.feedback
+                                .where(
+                                  (item) => item.cardNo == data.customer.cardNo,
+                                )
+                                .toList();
+
+                            context.router.push(
+                              CustomerFeedbackListRoute(
+                                feedback: customerFeedback,
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ),

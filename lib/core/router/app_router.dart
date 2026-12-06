@@ -1,9 +1,14 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:mero_din_app/features/auth/presentation/pages/customer_login_page.dart';
 import 'package:mero_din_app/features/currentTeamInfo/domain/entities/current_team_info_entity.dart';
 import 'package:mero_din_app/features/currentTeamInfo/presentation/pages/team_member_detail.dart';
+import 'package:mero_din_app/features/customer/domain/entities/customer_feedback_entity.dart';
+import 'package:mero_din_app/features/customer/domain/entities/waste_request_entity.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
+import 'package:mero_din_app/features/customer/presentation/pages/customer_waste_request_list_page.dart';
+import 'package:mero_din_app/features/customer/presentation/pages/feedback_list_page.dart' hide CustomerWasteRequestListPage;
 import 'package:mero_din_app/features/customer/presentation/pages/waste_collection_request_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
@@ -35,5 +40,14 @@ class AppRouter extends RootStackRouter {
       path: '/waste-collection-request',
       page: WasteCollectionRequestRoute.page,
     ),
+    AutoRoute(
+  path: '/customer-feedback-list',
+  page: CustomerFeedbackListRoute.page,
+),
+
+AutoRoute(
+  path: '/customer-waste-request-list',
+  page: CustomerWasteRequestListRoute.page,
+),
   ];
 }

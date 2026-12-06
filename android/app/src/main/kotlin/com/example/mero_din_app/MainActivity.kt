@@ -1,4 +1,4 @@
-package com.example.mero_din_app
+package com.upcode.kmc
 
 import io.flutter.embedding.android.FlutterActivity
 

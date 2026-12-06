@@ -3,8 +3,13 @@ import '../../domain/entities/customer_feedback_entity.dart';
 
 class DashboardFeedbackSection extends StatelessWidget {
   final List<CustomerFeedbackEntity> feedback;
+  final VoidCallback onSeeAll;
 
-  const DashboardFeedbackSection({super.key, required this.feedback});
+  const DashboardFeedbackSection({
+    super.key,
+    required this.feedback,
+    required this.onSeeAll,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,24 +40,16 @@ class DashboardFeedbackSection extends StatelessWidget {
                   ),
                 ),
               ),
-              if (items.isNotEmpty)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    '${items.length}',
-                    style: text.labelMedium?.copyWith(
-                      color: scheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+              TextButton.icon(
+                onPressed: onSeeAll,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  visualDensity: VisualDensity.compact,
                 ),
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.arrow_forward, size: 16),
+                label: const Text('सबै हेर्नुहोस्'),
+              ),
             ],
           ),
           const SizedBox(height: 8),

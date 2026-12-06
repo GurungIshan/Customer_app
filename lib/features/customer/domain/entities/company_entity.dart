@@ -3,6 +3,7 @@ class CompanyEntity {
   final String? companyName;
   final String? address;
   final String? phoneNo;
+  final String? mobileNo;
   final String? email;
   final String? fax;
   final String? panNo;
@@ -15,6 +16,7 @@ class CompanyEntity {
     this.companyName,
     this.address,
     this.phoneNo,
+    this.mobileNo,
     this.email,
     this.fax,
     this.panNo,

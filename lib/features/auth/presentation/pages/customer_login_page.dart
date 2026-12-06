@@ -11,7 +11,6 @@ import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_
 import 'package:mero_din_app/features/auth/presentation/bloc/event/customer_auth_event.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/state/customer_auth_state.dart';
 import 'package:mero_din_app/features/auth/presentation/pages/otp_page.dart';
-import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/widget/show_custom_snack.dart';
 import 'package:mero_din_app/features/welcome_screen/presentation/pages/navigation_bar.dart';
 import 'package:package_info_plus/package_info_plus.dart';
