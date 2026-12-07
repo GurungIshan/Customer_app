@@ -17,15 +17,21 @@ import 'package:mero_din_app/features/auth/domain/usecases/save_customer_token_u
 import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/customer/data/datasource/customer_dashboard_remote_datasource.dart';
+import 'package:mero_din_app/features/customer/data/datasource/feedback_remote_datasource.dart';
 import 'package:mero_din_app/features/customer/data/datasource/waste_collection_remote_datasource.dart';
 import 'package:mero_din_app/features/customer/data/repositories/customer_dashboard_repository_impl.dart';
+import 'package:mero_din_app/features/customer/data/repositories/feedback_repository_impl.dart';
 import 'package:mero_din_app/features/customer/data/repositories/waste_collection_repository_impl.dart';
 import 'package:mero_din_app/features/customer/domain/repo/customer_dashboard_repository.dart';
+import 'package:mero_din_app/features/customer/domain/repo/feedback_repository.dart';
 import 'package:mero_din_app/features/customer/domain/repo/waste_collection_repository.dart';
+import 'package:mero_din_app/features/customer/domain/usecases/filter_feedback_usecase.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/filter_waste_collection_requests.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/get_customer_usecase.dart';
+import 'package:mero_din_app/features/customer/domain/usecases/save_feedback_usecase.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/save_waste_collection_request.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/customer_dashboard_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/feedback/feedback_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/waste_collection_remote_datasource.dart';
@@ -140,13 +146,13 @@ Future<void> init() async {
   sl.registerFactory(() => ActivityBloc(getActivitiesUseCase: sl()));
 
   // Feedback Data Source
-  sl.registerLazySingleton<FeedbackRemoteDataSource>(
-    () => FeedbackRemoteDataSourceImpl(dio: sl<Dio>()),
+  sl.registerLazySingleton<FeedbackPublicRemoteDataSource>(
+    () => FeedbackPublicRemoteDataSourceImpl(dio: sl<Dio>()),
   );
 
   // Feedback Repository
-  sl.registerLazySingleton<FeedbackRepository>(
-    () => FeedbackRepositoryImpl(remoteDataSource: sl()),
+  sl.registerLazySingleton<FeedbackPublicRepository>(
+    () => FeedbackRepositoryPublicImpl(remoteDataSource: sl()),
   );
 
   // Feedback Use Cases
@@ -156,7 +162,7 @@ Future<void> init() async {
 
   // Feedback Bloc
   sl.registerFactory(
-    () => FeedbackBloc(
+    () => FeedbackPublicBloc(
       savePublicFeedbackUseCase: sl(),
       getCustomerFeedbackUseCase: sl(),
     ),
@@ -252,30 +258,44 @@ Future<void> init() async {
 
   // Waste Collection
 
-sl.registerLazySingleton<WasteCollectionRemoteDataSource>(
-  () => WasteCollectionRemoteDataSourceImpl(
-    dio: sl(),
-  ),
-);
+  sl.registerLazySingleton<WasteCollectionRemoteDataSource>(
+    () => WasteCollectionRemoteDataSourceImpl(dio: sl()),
+  );
 
-sl.registerLazySingleton<WasteCollectionRepository>(
-  () => WasteCollectionRepositoryImpl(
-    remoteDataSource: sl(),
-  ),
-);
+  sl.registerLazySingleton<WasteCollectionRepository>(
+    () => WasteCollectionRepositoryImpl(remoteDataSource: sl()),
+  );
 
-sl.registerLazySingleton(
-  () => SaveWasteCollectionRequest(sl()),
-);
+  sl.registerLazySingleton(() => SaveWasteCollectionRequest(sl()));
 
-sl.registerLazySingleton(
-  () => FilterWasteCollectionRequests(sl()),
-);
+  sl.registerLazySingleton(() => FilterWasteCollectionRequests(sl()));
 
-sl.registerFactory(
-  () => WasteCollectionBloc(
-    saveWasteCollectionRequest: sl(),
-    filterWasteCollectionRequests: sl(),
-  ),
-);
+  sl.registerFactory(
+    () => WasteCollectionBloc(
+      saveWasteCollectionRequest: sl(),
+      filterWasteCollectionRequests: sl(),
+    ),
+  );
+
+  // Customer Feedback Data Source
+  sl.registerLazySingleton<FeedbackRemoteDataSource>(
+    () => FeedbackRemoteDataSourceImpl(dio: sl<Dio>()),
+  );
+
+  // Customer Feedback Repository
+  sl.registerLazySingleton<FeedbackRepository>(
+    () => FeedbackRepositoryImpl(
+      remoteDataSource: sl<FeedbackRemoteDataSource>(),
+    ),
+  );
+
+  // Customer Feedback Use Cases
+  sl.registerLazySingleton(() => SaveFeedbackUseCase(sl<FeedbackRepository>()));
+
+  sl.registerLazySingleton(
+    () => FilterFeedbackUseCase(sl<FeedbackRepository>()),
+  );
+  sl.registerFactory(
+    () => FeedbackBloc(saveFeedbackUseCase: sl(), filterFeedbackUseCase: sl()),
+  );
 }

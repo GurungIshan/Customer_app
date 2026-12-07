@@ -216,6 +216,107 @@ class CustomerWasteRequestListRouteArgs {
 }
 
 /// generated route for
+/// [FeedbackPage]
+class FeedbackRoute extends PageRouteInfo<FeedbackRouteArgs> {
+  FeedbackRoute({
+    Key? key,
+    String? clientCode,
+    String companyName = '',
+    String companyAddress = '',
+    String companyPhone = '',
+    String customerName = '',
+    String cardNo = '',
+    List<PageRouteInfo>? children,
+  }) : super(
+         FeedbackRoute.name,
+         args: FeedbackRouteArgs(
+           key: key,
+           clientCode: clientCode,
+           companyName: companyName,
+           companyAddress: companyAddress,
+           companyPhone: companyPhone,
+           customerName: customerName,
+           cardNo: cardNo,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'FeedbackRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<FeedbackRouteArgs>(
+        orElse: () => const FeedbackRouteArgs(),
+      );
+      return FeedbackPage(
+        key: args.key,
+        clientCode: args.clientCode,
+        companyName: args.companyName,
+        companyAddress: args.companyAddress,
+        companyPhone: args.companyPhone,
+        customerName: args.customerName,
+        cardNo: args.cardNo,
+      );
+    },
+  );
+}
+
+class FeedbackRouteArgs {
+  const FeedbackRouteArgs({
+    this.key,
+    this.clientCode,
+    this.companyName = '',
+    this.companyAddress = '',
+    this.companyPhone = '',
+    this.customerName = '',
+    this.cardNo = '',
+  });
+
+  final Key? key;
+
+  final String? clientCode;
+
+  final String companyName;
+
+  final String companyAddress;
+
+  final String companyPhone;
+
+  final String customerName;
+
+  final String cardNo;
+
+  @override
+  String toString() {
+    return 'FeedbackRouteArgs{key: $key, clientCode: $clientCode, companyName: $companyName, companyAddress: $companyAddress, companyPhone: $companyPhone, customerName: $customerName, cardNo: $cardNo}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FeedbackRouteArgs) return false;
+    return key == other.key &&
+        clientCode == other.clientCode &&
+        companyName == other.companyName &&
+        companyAddress == other.companyAddress &&
+        companyPhone == other.companyPhone &&
+        customerName == other.customerName &&
+        cardNo == other.cardNo;
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^
+      clientCode.hashCode ^
+      companyName.hashCode ^
+      companyAddress.hashCode ^
+      companyPhone.hashCode ^
+      customerName.hashCode ^
+      cardNo.hashCode;
+}
+
+/// generated route for
 /// [FeedbackPagePublic]
 class FeedbackRoutePublic extends PageRouteInfo<FeedbackRoutePublicArgs> {
   FeedbackRoutePublic({

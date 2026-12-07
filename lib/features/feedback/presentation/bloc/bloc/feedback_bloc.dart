@@ -4,11 +4,11 @@ import 'package:mero_din_app/features/feedback/domain/usecases/save_public_feedb
 import 'package:mero_din_app/features/feedback/presentation/bloc/events/feedback_event.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/state/feedback_state.dart';
 
-class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
+class FeedbackPublicBloc extends Bloc<FeedbackEvent, FeedbackState> {
   final SavePublicFeedbackUseCase savePublicFeedbackUseCase;
   final GetCustomerFeedbackUseCase getCustomerFeedbackUseCase;
 
-  FeedbackBloc({
+  FeedbackPublicBloc({
     required this.savePublicFeedbackUseCase,
     required this.getCustomerFeedbackUseCase,
   }) : super(FeedbackInitial()) {

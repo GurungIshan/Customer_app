@@ -99,7 +99,16 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
         break;
 
       case 4:
-        _showComingSoon('प्रतिक्रिया / गुनासो');
+        router.push(
+          FeedbackRoute(
+            clientCode: widget.clientCode,
+            companyName: widget.companyName,
+            companyAddress: widget.companyAddress,
+            companyPhone: widget.companyPhone,
+            customerName: widget.customerName,
+            cardNo: widget.cardNo,
+          ),
+        );
         break;
     }
   }
@@ -114,44 +123,32 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
   }
 
   Future<void> _confirmLogout() async {
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      icon: const Icon(
-        Icons.logout,
-        color: Colors.red,
-        size: 32,
-      ),
-      title: const Text('लगआउट गर्नुहुन्छ?'),
-      content: const Text(
-        'के तपाईं साँच्चै लगआउट गर्न चाहनुहुन्छ?',
-      ),
-      actionsAlignment: MainAxisAlignment.spaceEvenly,
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('रद्द गर्नुहोस्'),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: Colors.red,
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        icon: const Icon(Icons.logout, color: Colors.red, size: 32),
+        title: const Text('लगआउट गर्नुहुन्छ?'),
+        content: const Text('के तपाईं साँच्चै लगआउट गर्न चाहनुहुन्छ?'),
+        actionsAlignment: MainAxisAlignment.spaceEvenly,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('रद्द गर्नुहोस्'),
           ),
-          onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('लगआउट'),
-        ),
-      ],
-    ),
-  );
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('लगआउट'),
+          ),
+        ],
+      ),
+    );
 
-  if (confirmed == true && mounted) {
-    context.router.replaceAll([
-      NavigationBarRoute(initialIndex: 5),
-    ]);
+    if (confirmed == true && mounted) {
+      context.router.replaceAll([NavigationBarRoute(initialIndex: 5)]);
+    }
   }
-}
 
   @override
   Widget build(BuildContext context) {

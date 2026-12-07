@@ -5,10 +5,10 @@ import 'package:mero_din_app/features/feedback/domain/entities/feedback_entity.d
 import 'package:mero_din_app/features/feedback/domain/entities/save_feedback_entity.dart';
 import 'package:mero_din_app/features/feedback/domain/repo/feedback_repository.dart';
 
-class FeedbackRepositoryImpl implements FeedbackRepository {
-  final FeedbackRemoteDataSource remoteDataSource;
+class FeedbackRepositoryPublicImpl implements FeedbackPublicRepository {
+  final FeedbackPublicRemoteDataSource remoteDataSource;
 
-  FeedbackRepositoryImpl({required this.remoteDataSource});
+  FeedbackRepositoryPublicImpl({required this.remoteDataSource});
 
   @override
   Future<String> savePublicFeedback(SaveFeedbackEntity feedback) async {

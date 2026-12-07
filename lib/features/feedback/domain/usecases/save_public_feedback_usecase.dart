@@ -3,7 +3,7 @@ import 'package:mero_din_app/features/feedback/domain/repo/feedback_repository.d
 import '../entities/save_feedback_entity.dart';
 
 class SavePublicFeedbackUseCase {
-  final FeedbackRepository repository;
+  final FeedbackPublicRepository repository;
 
   SavePublicFeedbackUseCase({required this.repository});
 

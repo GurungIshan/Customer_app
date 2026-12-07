@@ -112,5 +112,5 @@ class ApiConstants {
   static const String customerInfo = '/api/GetLogedInCustomerInfo';
   static const String customerCompanyInfo = '/api/GetCompanyInfo';
   static const String filterNotice = '/FilterNotice';
-  
+  static const String saveFeedback = '/user/SaveCustomerFeedback';
 }

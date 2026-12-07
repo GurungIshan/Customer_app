@@ -141,7 +141,7 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
       ward: int.parse(selectedWard!),
     );
 
-    context.read<FeedbackBloc>().add(SavePublicFeedbackEvent(feedback));
+    context.read<FeedbackPublicBloc>().add(SavePublicFeedbackEvent(feedback));
   }
 
   void _showSuccessDialog(String submitId) {
@@ -298,7 +298,7 @@ class _FeedbackPagePublicState extends State<FeedbackPagePublic> {
         backgroundColor: AppColor.primaryColor,
       ),
       body: SafeArea(
-        child: BlocConsumer<FeedbackBloc, FeedbackState>(
+        child: BlocConsumer<FeedbackPublicBloc, FeedbackState>(
           listener: (context, state) {
             if (state is FeedbackLoading) {
               setState(() => isSubmitting = true);

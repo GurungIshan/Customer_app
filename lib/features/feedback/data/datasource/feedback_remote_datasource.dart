@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:mero_din_app/core/constants/api_constants.dart';
 
-abstract class FeedbackRemoteDataSource {
+abstract class FeedbackPublicRemoteDataSource {
   Future<Response> savePublicFeedback(
     Map<String, dynamic> data,
     String cluster,
@@ -10,10 +10,10 @@ abstract class FeedbackRemoteDataSource {
   Future<Response> getCustomerFeedback(String cardNo);
 }
 
-class FeedbackRemoteDataSourceImpl implements FeedbackRemoteDataSource {
+class FeedbackPublicRemoteDataSourceImpl implements FeedbackPublicRemoteDataSource {
   final Dio dio;
 
-  FeedbackRemoteDataSourceImpl({required this.dio});
+  FeedbackPublicRemoteDataSourceImpl({required this.dio});
 
   @override
   Future<Response> savePublicFeedback(

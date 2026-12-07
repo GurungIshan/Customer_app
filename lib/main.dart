@@ -9,6 +9,7 @@ import 'package:mero_din_app/core/theme/app_theme.dart';
 // import 'package:mero_din_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/customer_dashboard_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/feedback/feedback_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/waste_collection_bloc.dart';
@@ -98,11 +99,12 @@ class _MyAppState extends State<MyApp> {
         BlocProvider<CalendarCubit>(create: (_) => CalendarCubit()),
         BlocProvider(create: (_) => sl<CleanKathmanduBloc>()),
         BlocProvider<ActivityBloc>(create: (_) => sl<ActivityBloc>()),
-        BlocProvider(create: (_) => sl<FeedbackBloc>()),
+        BlocProvider(create: (_) => sl<FeedbackPublicBloc>()),
         BlocProvider(create: (_) => sl<WasteCollectionPublicBloc>()),
         BlocProvider(create: (_) => sl<CustomerAuthBloc>()),
         BlocProvider(create: (_) => sl<CustomerDashboardBloc>()),
         BlocProvider(create: (_) => sl<WasteCollectionBloc>()),
+        BlocProvider(create: (_) => sl<FeedbackBloc>()),
       ],
       child: MaterialApp.router(
         title: 'BLoC Clean Calendar',

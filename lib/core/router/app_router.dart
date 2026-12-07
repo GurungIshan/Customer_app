@@ -9,6 +9,7 @@ import 'package:mero_din_app/features/customer/domain/entities/waste_request_ent
 import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/customer_waste_request_list_page.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/feedback_list_page.dart' hide CustomerWasteRequestListPage;
+import 'package:mero_din_app/features/customer/presentation/pages/feedback_page.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/waste_collection_request_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
@@ -48,6 +49,11 @@ class AppRouter extends RootStackRouter {
 AutoRoute(
   path: '/customer-waste-request-list',
   page: CustomerWasteRequestListRoute.page,
+),
+
+AutoRoute(
+  path: '/customer-feedback',
+  page: FeedbackRoute.page,
 ),
   ];
 }
