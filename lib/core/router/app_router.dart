@@ -8,8 +8,10 @@ import 'package:mero_din_app/features/customer/domain/entities/customer_feedback
 import 'package:mero_din_app/features/customer/domain/entities/waste_request_entity.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/customer_dashboard_page.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/customer_waste_request_list_page.dart';
-import 'package:mero_din_app/features/customer/presentation/pages/feedback_list_page.dart' hide CustomerWasteRequestListPage;
+import 'package:mero_din_app/features/customer/presentation/pages/feedback_list_page.dart'
+    hide CustomerWasteRequestListPage;
 import 'package:mero_din_app/features/customer/presentation/pages/feedback_page.dart';
+import 'package:mero_din_app/features/customer/presentation/pages/kmc_gps_location_page.dart';
 import 'package:mero_din_app/features/customer/presentation/pages/waste_collection_request_page.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/feedback_page_public.dart';
 import 'package:mero_din_app/features/feedback/presentation/pages/waste_request_screen.dart';
@@ -42,18 +44,18 @@ class AppRouter extends RootStackRouter {
       page: WasteCollectionRequestRoute.page,
     ),
     AutoRoute(
-  path: '/customer-feedback-list',
-  page: CustomerFeedbackListRoute.page,
-),
+      path: '/customer-feedback-list',
+      page: CustomerFeedbackListRoute.page,
+    ),
 
-AutoRoute(
-  path: '/customer-waste-request-list',
-  page: CustomerWasteRequestListRoute.page,
-),
+    AutoRoute(
+      path: '/customer-waste-request-list',
+      page: CustomerWasteRequestListRoute.page,
+    ),
 
-AutoRoute(
-  path: '/customer-feedback',
-  page: FeedbackRoute.page,
+    AutoRoute(path: '/customer-feedback', page: FeedbackRoute.page),
+    AutoRoute(
+  page: KmcGpsLocationRoute.page,
 ),
   ];
 }

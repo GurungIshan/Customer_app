@@ -10,6 +10,8 @@ import 'package:mero_din_app/core/theme/app_theme.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/customer_dashboard_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/feedback/feedback_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/kmc_gps/gps_location_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/vehicle_history/vehicle_history_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/feedback_bloc.dart';
 import 'package:mero_din_app/features/feedback/presentation/bloc/bloc/waste_collection_bloc.dart';
@@ -105,6 +107,8 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(create: (_) => sl<CustomerDashboardBloc>()),
         BlocProvider(create: (_) => sl<WasteCollectionBloc>()),
         BlocProvider(create: (_) => sl<FeedbackBloc>()),
+        BlocProvider(create: (_) => sl<VehicleHistoryBloc>()),
+        BlocProvider(create: (_) => sl<GpsLocationBloc>()),
       ],
       child: MaterialApp.router(
         title: 'BLoC Clean Calendar',

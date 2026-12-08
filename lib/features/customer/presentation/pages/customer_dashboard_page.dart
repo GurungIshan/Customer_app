@@ -40,13 +40,9 @@ class CustomerDashboardPage extends StatelessWidget {
 class _CustomerDashboardView extends StatelessWidget {
   const _CustomerDashboardView();
 
-  // ---------------------------------------------------------------- actions
-
   Future<void> _refresh(BuildContext context) async {
     final bloc = context.read<CustomerDashboardBloc>();
     bloc.add(RefreshCustomerDashboardEvent());
-    // Keep the spinner alive until the bloc finishes, instead of
-    // dismissing it instantly.
     try {
       await bloc.stream
           .firstWhere((s) => s is! CustomerDashboardLoading)
@@ -55,8 +51,6 @@ class _CustomerDashboardView extends StatelessWidget {
       // Ignore; the spinner just closes.
     }
   }
-
-  // ------------------------------------------------------------------ build
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +83,6 @@ class _CustomerDashboardView extends StatelessWidget {
         },
       ),
       body: BlocBuilder<CustomerDashboardBloc, CustomerDashboardState>(
-        // While refreshing, keep showing the current content rather than
-        // swapping the whole screen for a spinner.
         buildWhen: (prev, curr) =>
             !(prev is CustomerDashboardLoaded &&
                 curr is CustomerDashboardLoading),
@@ -128,12 +120,6 @@ class _CustomerDashboardView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // _QuickActions(
-                        //   onRequestPickup: () => _navigate(context, 1),
-                        //   onFeedback: () => _navigate(context, 2),
-                        //   onNotices: () => _navigate(context, 3),
-                        // ),
-                        // const SizedBox(height: 20),
                         DashboardCompanyCard(company: data.company),
                         const SizedBox(height: 20),
                         DashboardNoticeSection(notices: data.notices),

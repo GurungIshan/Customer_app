@@ -113,4 +113,8 @@ class ApiConstants {
   static const String customerCompanyInfo = '/api/GetCompanyInfo';
   static const String filterNotice = '/FilterNotice';
   static const String saveFeedback = '/user/SaveCustomerFeedback';
+
+  // KMC GPS
+  static const String kirtipurGpsBaseUrl = "https://banchareapi.soft-acc.com/api/gps";
+  static const String garbageCollection = "/GetCurrentVehicleTrip";
 }

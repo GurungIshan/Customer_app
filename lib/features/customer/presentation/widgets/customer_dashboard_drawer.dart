@@ -81,8 +81,7 @@ class _CustomerDashboardDrawerState extends State<CustomerDashboardDrawer> {
         break;
 
       case 2:
-        // TODO: Add WasteCollectionVehicleRoute()
-        _showComingSoon('फोहोर उठाउने गाडीहरु');
+        router.push(const KmcGpsLocationRoute());
         break;
 
       case 3:

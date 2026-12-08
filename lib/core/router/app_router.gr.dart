@@ -393,6 +393,22 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [KmcGpsLocationPage]
+class KmcGpsLocationRoute extends PageRouteInfo<void> {
+  const KmcGpsLocationRoute({List<PageRouteInfo>? children})
+    : super(KmcGpsLocationRoute.name, initialChildren: children);
+
+  static const String name = 'KmcGpsLocationRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const KmcGpsLocationPage();
+    },
+  );
+}
+
+/// generated route for
 /// [NavigationBarPage]
 class NavigationBarRoute extends PageRouteInfo<NavigationBarRouteArgs> {
   NavigationBarRoute({

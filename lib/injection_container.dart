@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:mero_din_app/core/constants/api_constants.dart';
 import 'package:mero_din_app/core/network/dio_provider.dart';
+import 'package:mero_din_app/core/services/location_permission_service.dart';
 import 'package:mero_din_app/core/services/signalr_service.dart';
 import 'package:mero_din_app/features/auth/data/datasource/customer_auth_local_datasource.dart';
 import 'package:mero_din_app/features/auth/data/datasource/customer_auth_remote_datasource.dart';
@@ -18,20 +19,30 @@ import 'package:mero_din_app/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:mero_din_app/features/auth/presentation/bloc/bloc/customer_auth_bloc.dart';
 import 'package:mero_din_app/features/customer/data/datasource/customer_dashboard_remote_datasource.dart';
 import 'package:mero_din_app/features/customer/data/datasource/feedback_remote_datasource.dart';
+import 'package:mero_din_app/features/customer/data/datasource/gps_location_remote_datasource.dart';
+import 'package:mero_din_app/features/customer/data/datasource/vehicle_history_remote_datasource.dart';
 import 'package:mero_din_app/features/customer/data/datasource/waste_collection_remote_datasource.dart';
 import 'package:mero_din_app/features/customer/data/repositories/customer_dashboard_repository_impl.dart';
 import 'package:mero_din_app/features/customer/data/repositories/feedback_repository_impl.dart';
+import 'package:mero_din_app/features/customer/data/repositories/gps_location_repository_impl.dart';
+import 'package:mero_din_app/features/customer/data/repositories/vehicle_history_repository_impl.dart';
 import 'package:mero_din_app/features/customer/data/repositories/waste_collection_repository_impl.dart';
 import 'package:mero_din_app/features/customer/domain/repo/customer_dashboard_repository.dart';
 import 'package:mero_din_app/features/customer/domain/repo/feedback_repository.dart';
+import 'package:mero_din_app/features/customer/domain/repo/gps_location_repository.dart';
+import 'package:mero_din_app/features/customer/domain/repo/vehicle_history_repository.dart';
 import 'package:mero_din_app/features/customer/domain/repo/waste_collection_repository.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/filter_feedback_usecase.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/filter_waste_collection_requests.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/get_customer_usecase.dart';
+import 'package:mero_din_app/features/customer/domain/usecases/kmc_gps/get_gps_location_usecase.dart';
+import 'package:mero_din_app/features/customer/domain/usecases/kmc_gps/get_vehicle_history_usecase.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/save_feedback_usecase.dart';
 import 'package:mero_din_app/features/customer/domain/usecases/save_waste_collection_request.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/customer_dashboard_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/feedback/feedback_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/kmc_gps/gps_location_bloc.dart';
+import 'package:mero_din_app/features/customer/presentation/bloc/vehicle_history/vehicle_history_bloc.dart';
 import 'package:mero_din_app/features/customer/presentation/bloc/waste_collection/waste_collection_bloc.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/feedback_remote_datasource.dart';
 import 'package:mero_din_app/features/feedback/data/datasource/waste_collection_remote_datasource.dart';
@@ -298,4 +309,73 @@ Future<void> init() async {
   sl.registerFactory(
     () => FeedbackBloc(saveFeedbackUseCase: sl(), filterFeedbackUseCase: sl()),
   );
+
+
+  // ================= GPS LOCATION =================
+
+// Data Source
+sl.registerLazySingleton<GpsLocationRemoteDataSource>(
+  () => GpsLocationRemoteDataSourceImpl(
+    dio: sl(),
+  ),
+);
+
+// Repository
+sl.registerLazySingleton<GpsLocationRepository>(
+  () => GpsLocationRepositoryImpl(
+    remoteDataSource: sl(),
+  ),
+);
+
+// Use Case
+sl.registerLazySingleton(
+  () => GetGpsLocationUseCase(
+    repository: sl(),
+  ),
+);
+
+// BLoC
+sl.registerFactory(
+  () => GpsLocationBloc(
+    getGpsLocationUseCase: sl(),
+  ),
+);
+
+
+// ================= VEHICLE HISTORY =================
+
+// Data Source
+sl.registerLazySingleton<VehicleHistoryRemoteDataSource>(
+  () => VehicleHistoryRemoteDataSourceImpl(
+    dio: sl(),
+  ),
+);
+
+// Repository
+sl.registerLazySingleton<VehicleHistoryRepository>(
+  () => VehicleHistoryRepositoryImpl(
+    remoteDataSource: sl(),
+  ),
+);
+
+// Use Case
+sl.registerLazySingleton(
+  () => GetVehicleHistoryUseCase(
+    repository: sl(),
+  ),
+);
+
+// BLoC
+sl.registerFactory(
+  () => VehicleHistoryBloc(
+    getVehicleHistoryUseCase: sl(),
+  ),
+);
+
+
+// ================= LOCATION SERVICE =================
+
+sl.registerLazySingleton(
+  () => LocationPermissionService(),
+);
 }
