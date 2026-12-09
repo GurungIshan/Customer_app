@@ -23,11 +23,30 @@ class LocationPermissionService {
   }
 
   Future<Position?> getCurrentLocation() async {
-    final allowed = await requestPermission();
+    bool serviceEnabled;
+    LocationPermission permission;
 
-    if (!allowed) return null;
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
-    return Geolocator.getCurrentPosition();
+    if (!serviceEnabled) {
+      return null;
+    }
+
+    permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.denied) {
+        return null;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      return null;
+    }
+
+    return await Geolocator.getCurrentPosition();
   }
 
   Future<void> openSettings() async {
